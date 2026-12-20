@@ -14,9 +14,21 @@ const creativeEntry = document.querySelector("#creative-entry");
 const portfolioShell = document.querySelector("#portfolio-shell");
 const creativeEntryFrame = creativeEntry?.querySelector("iframe");
 
+const mainContent = document.querySelector("#main");
+const navLinks = [...document.querySelectorAll(".desktop-nav a, .mobile-nav a")];
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ALLOWED_SECTIONS = new Set(["portfolio", "top", "about", "skills", "projects", "experience", "education", "contact"]);
+
+const getTargetOrigin = () => (window.location.origin === "null" ? "*" : window.location.origin);
+
+const applyPortfolioTheme = (isDark) => {
+  root.dataset.theme = isDark ? "dark" : "light";
+  themeToggle?.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+};
+
 const savedTheme = localStorage.getItem("portfolio-theme");
 if (savedTheme === "night") {
-  root.dataset.theme = "dark";
+  applyPortfolioTheme(true);
 }
 
 window.addEventListener("storage", (event) => {
@@ -24,27 +36,109 @@ window.addEventListener("storage", (event) => {
     return;
   }
 
-  const isDark = event.newValue === "night";
-  root.dataset.theme = isDark ? "dark" : "light";
-  themeToggle?.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  applyPortfolioTheme(event.newValue === "night");
 });
+
+let postAudioStateHandler;
+let toggleAmbientAudioHandler;
 
 const dismissCreativeEntry = () => {
   if (!creativeEntry || creativeEntry.classList.contains("creative-entry--leaving")) {
-    return;
+    portfolioShell?.removeAttribute("inert");
+    document.body.classList.remove("entry-active");
+    return false;
   }
 
   document.body.classList.remove("entry-active");
   portfolioShell?.removeAttribute("inert");
+  portfolioShell?.classList.add("portfolio-shell--entering");
   creativeEntry.classList.add("creative-entry--leaving");
-  window.setTimeout(() => creativeEntry.remove(), 700);
+  window.setTimeout(() => {
+    portfolioShell?.classList.remove("portfolio-shell--entering");
+    creativeEntry.remove();
+  }, 720);
+  return true;
 };
 
+const scrollToSection = (sectionId, smooth = true) => {
+  if (!sectionId || sectionId === "portfolio" || sectionId === "top") {
+    window.scrollTo({ top: 0, behavior: smooth && !prefersReducedMotion ? "smooth" : "auto" });
+    return;
+  }
+
+  const target = document.getElementById(sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: smooth && !prefersReducedMotion ? "smooth" : "auto", block: "start" });
+  }
+};
+
+const enterPortfolio = (requestedSection = "portfolio", { updateHash = true, focusMain = true } = {}) => {
+  const cleanSection = String(requestedSection || "portfolio").replace(/^#/, "");
+  const safeSection = ALLOWED_SECTIONS.has(cleanSection) ? cleanSection : "portfolio";
+  const wasEntryVisible = dismissCreativeEntry();
+
+  if (updateHash) {
+    try {
+      const nextHash = `#${safeSection}`;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, "", nextHash);
+      }
+    } catch {
+      // Ignore history restrictions in sandboxed preview frames
+    }
+  }
+
+  if (wasEntryVisible) {
+    window.setTimeout(() => scrollToSection(safeSection, safeSection !== "portfolio"), 140);
+  } else {
+    scrollToSection(safeSection, true);
+  }
+
+  if (focusMain && mainContent) {
+    window.setTimeout(() => mainContent.focus({ preventScroll: true }), 180);
+  }
+};
+
+// Top-level message listener (always active regardless of audio availability)
+window.addEventListener("message", (event) => {
+  if (event.source !== creativeEntryFrame?.contentWindow) {
+    return;
+  }
+  if (event.origin !== window.location.origin && event.origin !== "null") {
+    return;
+  }
+
+  const type = event.data?.type;
+  if (type === "portfolio-enter") {
+    enterPortfolio(event.data?.section || "portfolio");
+    try {
+      event.source?.postMessage({ type: "portfolio-entered" }, getTargetOrigin());
+    } catch {
+      // Ignore postMessage failures when frame is tearing down
+    }
+  } else if (type === "portfolio-theme-change") {
+    const isDark = event.data?.theme === "night";
+    applyPortfolioTheme(isDark);
+    localStorage.setItem("portfolio-theme", isDark ? "night" : "day");
+  } else if (type === "portfolio-audio-toggle") {
+    toggleAmbientAudioHandler?.();
+  } else if (type === "portfolio-audio-state-request") {
+    postAudioStateHandler?.();
+  }
+});
+
 if (window.location.hash) {
+  const initialSection = window.location.hash.slice(1);
   dismissCreativeEntry();
+  if (initialSection && initialSection !== "portfolio" && initialSection !== "top") {
+    window.setTimeout(() => scrollToSection(initialSection, false), 80);
+  }
 }
 
-window.addEventListener("hashchange", dismissCreativeEntry);
+window.addEventListener("hashchange", () => {
+  const section = window.location.hash.slice(1) || "portfolio";
+  enterPortfolio(section, { updateHash: false, focusMain: false });
+});
 
 if (year) {
   year.textContent = new Date().getFullYear();
@@ -52,9 +146,14 @@ if (year) {
 
 themeToggle?.addEventListener("click", () => {
   const isDark = root.dataset.theme !== "dark";
-  root.dataset.theme = isDark ? "dark" : "light";
+  applyPortfolioTheme(isDark);
   localStorage.setItem("portfolio-theme", isDark ? "night" : "day");
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  if (creativeEntryFrame?.contentWindow) {
+    creativeEntryFrame.contentWindow.postMessage(
+      { type: "portfolio-theme-change", theme: isDark ? "night" : "day" },
+      getTargetOrigin()
+    );
+  }
 });
 
 if (soundToggle && ambientAudio) {
@@ -69,13 +168,12 @@ if (soundToggle && ambientAudio) {
       return;
     }
 
-    const origin = window.location.origin;
     creativeEntryFrame.contentWindow.postMessage({
       type: "portfolio-audio-state",
       playing: !ambientAudio.paused,
       muted: ambientAudio.muted,
       blocked: soundToggle.classList.contains("sound-toggle--blocked"),
-    }, origin === "null" ? "*" : origin);
+    }, getTargetOrigin());
   };
 
   const updateSoundToggle = () => {
@@ -158,23 +256,10 @@ if (soundToggle && ambientAudio) {
     updateSoundToggle();
   };
 
+  postAudioStateHandler = postAudioState;
+  toggleAmbientAudioHandler = toggleAmbientAudio;
+
   soundToggle.addEventListener("click", toggleAmbientAudio);
-
-  window.addEventListener("message", (event) => {
-    if (
-      event.source !== creativeEntryFrame?.contentWindow ||
-      event.origin !== window.location.origin
-    ) {
-      return;
-    }
-
-    if (event.data?.type === "portfolio-audio-toggle") {
-      toggleAmbientAudio();
-    } else if (event.data?.type === "portfolio-audio-state-request") {
-      postAudioState();
-    }
-  });
-
   creativeEntryFrame?.addEventListener("load", postAudioState);
 
   ambientAudio.addEventListener("play", updateSoundToggle);
@@ -207,80 +292,217 @@ mobileNav?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// Progressive scroll-reveal choreography
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  const revealTargets = [
+    ...document.querySelectorAll(".metrics, .strength, .skill-card, .project-card, .timeline-item, .education-card, .contact"),
+  ];
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        entry.target.classList.remove("reveal-pending");
+        entry.target.classList.add("is-revealed");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  );
+
+  revealTargets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      el.classList.add("is-revealed");
+    } else {
+      el.classList.add("reveal-pending");
+      revealObserver.observe(el);
+    }
+  });
+}
+
+// Active navigation link indicator based on scroll position
+if (navLinks.length) {
+  const navSectionIds = ["about", "skills", "projects", "experience", "contact"];
+  const navSections = navSectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  let navFrame;
+  const updateActiveNav = () => {
+    navFrame = undefined;
+    const marker = window.scrollY + window.innerHeight * 0.3;
+    let activeId = "";
+
+    navSections.forEach((sec) => {
+      if (sec.offsetTop <= marker) {
+        activeId = sec.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      const targetId = link.getAttribute("href")?.slice(1);
+      const isActive = Boolean(activeId && targetId === activeId);
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const scheduleNavUpdate = () => {
+    if (navFrame === undefined) {
+      navFrame = window.requestAnimationFrame(updateActiveNav);
+    }
+  };
+
+  window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
+  window.addEventListener("resize", scheduleNavUpdate);
+  scheduleNavUpdate();
+}
+
 if (buddy && buddyCharacter && buddyBubble && buddyCopy) {
+  const buddyTag = buddy.querySelector("#buddy-tag");
   const sections = [...document.querySelectorAll("[data-buddy-message]")];
   const actionClasses = ["buddy--action-wave", "buddy--action-think", "buddy--action-point", "buddy--action-present", "buddy--action-walk"];
   let activeSection;
-  let companionDismissed = false;
-  let greetingTimer;
+  let showingAlt = false;
+  let tuckedForCurrentSection = false;
   let actionTimer;
+  let swapTimer;
   let scrollFrame;
 
-  const hideGreeting = () => {
-    window.clearTimeout(greetingTimer);
+  const setBubbleText = (text, tag, animate = true) => {
+    if (buddyTag && tag) {
+      buddyTag.textContent = tag;
+    }
+
+    if (!animate || prefersReducedMotion) {
+      buddyCopy.textContent = text;
+      return;
+    }
+
+    window.clearTimeout(swapTimer);
+    buddyCopy.classList.add("buddy__copy--swap");
+    swapTimer = window.setTimeout(() => {
+      buddyCopy.textContent = text;
+      buddyCopy.classList.remove("buddy__copy--swap");
+    }, 130);
+  };
+
+  const triggerAction = (section) => {
+    if (!section) return;
+    const actionClass = `buddy--action-${section.dataset.buddyAction || "wave"}`;
+    buddy.classList.remove(...actionClasses);
+    window.clearTimeout(actionTimer);
+    void buddy.offsetWidth;
+    buddy.classList.add(actionClass);
+    actionTimer = window.setTimeout(() => buddy.classList.remove(actionClass), 950);
+  };
+
+  const showComment = (message, section = activeSection, { animate = true, hop = false } = {}) => {
+    buddyBubble.hidden = false;
+    buddy.classList.add("buddy--speaking");
+    buddyCharacter.setAttribute("aria-expanded", "true");
+    setBubbleText(message, section?.dataset.buddyTag || "Note", animate);
+    if (hop) {
+      triggerAction(section);
+    }
+  };
+
+  const tuckComment = () => {
+    tuckedForCurrentSection = true;
     buddyBubble.hidden = true;
     buddy.classList.remove("buddy--speaking");
     buddyCharacter.setAttribute("aria-expanded", "false");
   };
 
-  const showGreeting = (message, section = activeSection, duration = 4800) => {
-    buddyCopy.textContent = message;
-    buddyBubble.hidden = false;
-    buddy.classList.add("buddy--speaking");
-    buddyCharacter.setAttribute("aria-expanded", "true");
-    window.clearTimeout(greetingTimer);
-    greetingTimer = window.setTimeout(hideGreeting, duration);
+  const pickActiveSection = () => {
+    if (!sections.length) return undefined;
 
-    if (section) {
-      const actionClass = `buddy--action-${section.dataset.buddyAction || "wave"}`;
-      buddy.classList.remove(...actionClasses);
-      window.clearTimeout(actionTimer);
-      void buddy.offsetWidth;
-      buddy.classList.add(actionClass);
-      actionTimer = window.setTimeout(() => buddy.classList.remove(actionClass), 1700);
+    if (window.scrollY < 48) {
+      return sections[0];
     }
-  };
 
-  const updateBuddyForScroll = () => {
-    scrollFrame = undefined;
+    const scrollBottom = window.scrollY + window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    if (docHeight - scrollBottom <= 72) {
+      return sections[sections.length - 1];
+    }
+
     const marker = window.innerHeight * 0.44;
-    const sectionAtMarker = sections.find((candidate) => {
+    // Prefer the innermost (most specific) section/card at the viewport marker
+    const matches = sections.filter((candidate) => {
       const rect = candidate.getBoundingClientRect();
       return rect.top <= marker && rect.bottom >= marker;
     });
-    const section = sectionAtMarker || sections.reduce((nearest, candidate) => {
+
+    if (matches.length) {
+      return matches.reduce((smallest, candidate) => {
+        const sRect = smallest.getBoundingClientRect();
+        const cRect = candidate.getBoundingClientRect();
+        return cRect.height < sRect.height ? candidate : smallest;
+      });
+    }
+
+    return sections.reduce((nearest, candidate) => {
       const rect = candidate.getBoundingClientRect();
       const distance = marker < rect.top ? rect.top - marker : marker - rect.bottom;
       const nearestRect = nearest.getBoundingClientRect();
       const nearestDistance = marker < nearestRect.top ? nearestRect.top - marker : marker - nearestRect.bottom;
       return distance < nearestDistance ? candidate : nearest;
     }, sections[0]);
+  };
 
-    if (section && section !== activeSection) {
-      activeSection = section;
-      if (!companionDismissed) {
-        showGreeting(section.dataset.buddyMessage, section);
-      }
+  const updateBuddyForScroll = (initial = false) => {
+    scrollFrame = undefined;
+    const section = pickActiveSection();
+    if (!section || section === activeSection) {
+      return;
     }
+
+    activeSection = section;
+    showingAlt = false;
+    // Always re-show fresh commentary when scrolling into a new section/card
+    tuckedForCurrentSection = false;
+    showComment(section.dataset.buddyMessage, section, { animate: !initial, hop: !initial });
   };
 
   const scheduleBuddyUpdate = () => {
     if (scrollFrame === undefined) {
-      scrollFrame = window.requestAnimationFrame(updateBuddyForScroll);
+      scrollFrame = window.requestAnimationFrame(() => updateBuddyForScroll(false));
     }
   };
 
   buddyCharacter.addEventListener("click", () => {
-    companionDismissed = false;
-    showGreeting(activeSection?.dataset.buddyMessage || "Hi! I’m Jebas. Thanks for stopping by!", activeSection, 5000);
+    if (tuckedForCurrentSection || buddyBubble.hidden) {
+      tuckedForCurrentSection = false;
+      const text = showingAlt
+        ? activeSection?.dataset.buddyAlt || activeSection?.dataset.buddyMessage
+        : activeSection?.dataset.buddyMessage;
+      showComment(text || "Curious what else is hiding in the data?", activeSection, { animate: true, hop: true });
+      return;
+    }
+
+    if (activeSection?.dataset.buddyAlt) {
+      showingAlt = !showingAlt;
+      const nextText = showingAlt ? activeSection.dataset.buddyAlt : activeSection.dataset.buddyMessage;
+      showComment(nextText, activeSection, { animate: true, hop: true });
+    } else {
+      triggerAction(activeSection);
+    }
   });
 
   buddyDismiss?.addEventListener("click", () => {
-    companionDismissed = true;
-    hideGreeting();
+    tuckComment();
     buddyCharacter.focus();
   });
+
   window.addEventListener("scroll", scheduleBuddyUpdate, { passive: true });
   window.addEventListener("resize", scheduleBuddyUpdate);
-  scheduleBuddyUpdate();
+  updateBuddyForScroll(true);
 }
