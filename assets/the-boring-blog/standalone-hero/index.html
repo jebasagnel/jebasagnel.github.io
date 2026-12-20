@@ -1879,9 +1879,23 @@
         vec4 cutout(sampler2D source, vec2 uv) {
           vec4 pixel = texture2D(source, uv);
           float key = min(pixel.r, pixel.b) - pixel.g;
-          float a = (1.0 - smoothstep(0.08, 0.35, key)) * pixel.a;
-          float spill = smoothstep(0.02, 0.20, key);
-          vec3 clean = mix(pixel.rgb, vec3(pixel.r * 0.92, pixel.g, min(pixel.b, pixel.g * 1.04)), spill * 0.85);
+          float violet = pixel.b - pixel.g;
+          float m = max(0.0, key);
+          // Tighter smooth cutout so anti-aliased magenta fringe disappears cleanly
+          float a = (1.0 - smoothstep(0.04, 0.21, key)) * pixel.a;
+          // Suppress magenta/purple/pink lossy-WebP bleed along outer fur spikes
+          float spill = smoothstep(0.01, 0.14, m);
+          float edgePink = smoothstep(0.02, 0.18, min(pixel.r - pixel.g, violet + 0.04));
+          float despill = max(spill, edgePink * 0.85);
+          vec3 despilled = vec3(
+            max(0.0, pixel.r - m * 1.15),
+            pixel.g,
+            min(pixel.b, max(0.0, pixel.g - 0.02))
+          );
+          vec3 clean = mix(pixel.rgb, despilled, despill);
+          float semi = 1.0 - smoothstep(0.55, 0.98, a);
+          clean.b = mix(clean.b, min(clean.b, clean.g), semi * step(pixel.g, pixel.r));
+          clean.r = mix(clean.r, min(clean.r, clean.g * 1.08 + 0.02), semi * step(pixel.g, pixel.b));
           return vec4(clean * a, a);
         }
 
