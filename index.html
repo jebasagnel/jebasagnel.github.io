@@ -4,19 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#faf8f2">
-    <meta name="description" content="Jebas Agnel works across data analytics, business intelligence, and data engineering, using SQL, Python, and Power BI to turn complex datasets into useful insights.">
-    <title>Jebas Agnel — Data Analytics, Business Intelligence &amp; Data Engineering</title>
+    <meta name="description" content="Jebas Agnel is a Business Analyst turning business questions, KPIs, and complex datasets into clear recommendations, Power BI dashboards, and stakeholder-ready decisions.">
+    <title>Jebas Agnel — Business Analyst · BI, Strategy &amp; Insights</title>
     <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=buddy-sync-20261220">
-    <script src="./script.js?v=buddy-sync-20261220" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=minimal-fix-20261220">
+    <script src="./script.js?v=minimal-fix-20261220" defer></script>
   </head>
   <body class="entry-active">
-    <div class="creative-entry" id="creative-entry">
+    <div class="creative-entry" id="creative-entry" data-frame-src="./assets/the-boring-blog/standalone-hero/index.html?v=minimal-fix-20261220">
       <iframe
-        src="./assets/the-boring-blog/standalone-hero/index.html?v=polish-entry-20261220"
+        src="./assets/the-boring-blog/standalone-hero/index.html?v=minimal-fix-20261220"
         title="Interactive animated introduction to Jebas Agnel’s portfolio"
         allow="autoplay"
       ></iframe>
@@ -25,19 +25,24 @@
       <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="masthead">
-      <a class="brand" href="#top" aria-label="Jebas Agnel, home">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M16 27V6M16 26C14.3 18.5 10 14.1 4.5 12M16 26c1.3-7.7 5.2-12.1 11.5-14M16 18c-.7-4.8-2.4-8.1-5.4-10.8M16 17c.8-4.5 2.6-7.6 5.4-10" />
-          </svg>
-        </span>
-        <span class="brand__name">Jebas Agnel</span>
-      </a>
+      <div class="masthead__start">
+        <button class="intro-back-btn" type="button" data-replay-intro aria-label="Back to introduction" title="Back to introduction">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+        </button>
+        <a class="brand" href="#top" aria-label="Jebas Agnel, home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 27V6M16 26C14.3 18.5 10 14.1 4.5 12M16 26c1.3-7.7 5.2-12.1 11.5-14M16 18c-.7-4.8-2.4-8.1-5.4-10.8M16 17c.8-4.5 2.6-7.6 5.4-10" />
+            </svg>
+          </span>
+          <span class="brand__name">Jebas Agnel</span>
+        </a>
+      </div>
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#skills">Expertise</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">Case Studies</a>
         <a href="#experience">Experience</a>
       </nav>
 
@@ -55,26 +60,40 @@
           <span></span><span></span>
         </button>
       </div>
+
+      <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
     </header>
+
+    <nav class="section-rail" id="section-rail" aria-label="Section quick jump">
+      <a href="#top" data-rail-label="Overview" aria-label="Jump to overview"></a>
+      <a href="#about" data-rail-label="About" aria-label="Jump to about"></a>
+      <a href="#skills" data-rail-label="Expertise" aria-label="Jump to expertise"></a>
+      <a href="#projects" data-rail-label="Case Studies" aria-label="Jump to case studies"></a>
+      <a href="#experience" data-rail-label="Experience" aria-label="Jump to experience"></a>
+      <a href="#education" data-rail-label="Learning" aria-label="Jump to education and certifications"></a>
+      <a href="#contact" data-rail-label="Contact" aria-label="Jump to contact"></a>
+    </nav>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
       <a href="#about">About</a>
       <a href="#skills">Expertise</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Case Studies</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <button class="mobile-nav__replay" type="button" data-replay-intro>Replay meadow intro ↺</button>
     </nav>
 
     <main id="main" class="portfolio-content" tabindex="-1">
       <div id="portfolio"></div>
-      <section class="hero page-wrap" id="top" aria-labelledby="hero-title" data-buddy-tag="Welcome" data-buddy-message="Curious how raw noise turns into clear insight? Let’s take a peek together." data-buddy-alt="That pipeline card flows Bronze → Silver → Gold. Scroll down to see it in action!" data-buddy-action="wave">
+      <section class="hero page-wrap" id="top" aria-labelledby="hero-title" data-buddy-tag="Welcome" data-buddy-mood="✦" data-buddy-message="Curious how business questions turn into clear decisions? Let’s take a peek together." data-buddy-alt="Psst — try hovering over any project chart or clicking Read case brief below!" data-buddy-action="wave">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="availability-dot"></span> B.Tech AI &amp; Data Science <span class="eyebrow__divider">/</span> Data Analytics · Business Intelligence · Data Engineering</p>
-          <h1 id="hero-title">Transforming raw data into <em>business intelligence.</em></h1>
-          <p class="hero__summary">I use SQL, Python, and Power BI to transform complex datasets into reliable data models, automated workflows, and actionable business insights.</p>
+          <p class="eyebrow"><span class="availability-dot"></span> Business Analyst <span class="eyebrow__divider">/</span> Strategy · Business Intelligence · Decision Support</p>
+          <h1 id="hero-title">Turning business questions into <em>clear decisions.</em></h1>
+          <p class="hero__summary">I’m a Business Analyst who combines SQL, Power BI, and Python with structured thinking to turn complex datasets into meaningful KPIs, actionable insights, and stakeholder-ready stories.</p>
           <div class="hero__actions">
-            <a class="button button--dark" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-            <a class="button button--outline" href="./New%20Resume%20Box/Jebas-Agnel-Resume.pdf" download="Jebas-Agnel-Resume.pdf">Download résumé <span aria-hidden="true">↗</span></a>
+            <a class="button button--dark" href="#projects">Explore case studies <span aria-hidden="true">↓</span></a>
+            <button class="button button--outline" type="button" data-open-resume>Preview résumé <span aria-hidden="true">◫</span></button>
+            <a class="button button--ghost" data-resume-download href="./New%20Resume%20Box/Jebas-Agnel-Resume.pdf" download="Jebas-Agnel-Resume.pdf">Download PDF <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero__socials" aria-label="Contact and social links">
             <a href="https://github.com/jebasagnel" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -91,188 +110,280 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
               Email
             </a>
+            <button class="copy-inline-btn" type="button" data-copy-email="jebasagnel02@gmail.com" aria-label="Copy email address" title="Copy jebasagnel02@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>Copy</span>
+            </button>
           </div>
         </div>
 
-        <div class="hero-art" aria-label="A simple illustration of a data pipeline flowing into business insights">
-          <div class="hero-art__topline"><span>FROM RAW TO READY</span><span>01 — 04</span></div>
+        <div class="hero-art" aria-label="A visual flow from business context to analysis and stakeholder decisions">
+          <div class="hero-art__topline"><span>FROM QUESTION TO DECISION</span><span>01 — 03</span></div>
           <div class="pipeline">
             <div class="pipeline__step">
               <span class="pipeline__icon pipeline__icon--raw" aria-hidden="true">
                 <svg viewBox="0 0 36 36"><path d="M7 10.5 18 5l11 5.5v15L18 31 7 25.5z"/><path d="m7.5 10.8 10.5 5.4 10.5-5.4M18 16.5V30"/></svg>
               </span>
-              <span class="pipeline__label">Raw data</span>
-              <span class="pipeline__caption">AWS S3 · Bronze</span>
+              <span class="pipeline__label">Context</span>
+              <span class="pipeline__caption">KPIs · Requirements</span>
             </div>
             <span class="pipeline__connector" aria-hidden="true"><span></span></span>
             <div class="pipeline__step">
               <span class="pipeline__icon pipeline__icon--transform" aria-hidden="true">
                 <svg viewBox="0 0 36 36"><path d="M8 9h20M8 18h14M8 27h8"/><circle cx="26" cy="18" r="4"/><circle cx="20" cy="27" r="3"/></svg>
               </span>
-              <span class="pipeline__label">Transform</span>
-              <span class="pipeline__caption">PySpark · Silver</span>
+              <span class="pipeline__label">Analysis</span>
+              <span class="pipeline__caption">SQL · Python · BI</span>
             </div>
             <span class="pipeline__connector" aria-hidden="true"><span></span></span>
             <div class="pipeline__step">
               <span class="pipeline__icon pipeline__icon--insight" aria-hidden="true">
                 <svg viewBox="0 0 36 36"><path d="M7 29V7m0 22h23"/><path d="m11 23 6-6 4 3 8-10"/><circle cx="29" cy="10" r="2"/></svg>
               </span>
-              <span class="pipeline__label">Insight</span>
-              <span class="pipeline__caption">Power BI · Gold</span>
+              <span class="pipeline__label">Decision</span>
+              <span class="pipeline__caption">Power BI · Impact</span>
             </div>
           </div>
           <div class="hero-art__footer">
-            <span class="hero-art__status"><span class="availability-dot"></span> A little signal in all that noise</span>
+            <span class="hero-art__status"><span class="availability-dot"></span> Signal tailored for real stakeholders</span>
             <span class="hero-art__sparkline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </div>
         </div>
       </section>
 
-      <section class="metrics page-wrap" aria-label="Project highlights" data-buddy-tag="Scale" data-buddy-message="Wait… 1.3 million daily records in one project? How did he clean all that?" data-buddy-alt="Four big datasets, from US job boards to Chicago trains. Big paws, big numbers!" data-buddy-action="think">
-        <div class="metric"><strong>787K<span>+</span></strong><span>job postings analyzed</span></div>
-        <div class="metric"><strong>99K<span>+</span></strong><span>orders modeled</span></div>
-        <div class="metric"><strong>112K<span>+</span></strong><span>order items analyzed</span></div>
+      <section class="metrics page-wrap" aria-label="Project highlights" data-buddy-tag="Scale" data-buddy-mood="?" data-buddy-message="Wait… 1.3 million daily records analyzed for one case study? Wonder what trends popped out?" data-buddy-alt="Big datasets only matter once a business can actually act on them." data-buddy-action="think">
+        <div class="metric"><strong>787K<span>+</span></strong><span>job postings studied</span></div>
+        <div class="metric"><strong>99K<span>+</span></strong><span>orders evaluated</span></div>
+        <div class="metric"><strong>112K<span>+</span></strong><span>order items modeled</span></div>
         <div class="metric"><strong>1.3M<span>+</span></strong><span>daily transit records</span></div>
       </section>
 
-      <section class="section page-wrap about" id="about" aria-labelledby="about-title" data-buddy-tag="About" data-buddy-message="AI &amp; Data Science grad with an 8.17 CGPA — what data puzzle gets him most excited?" data-buddy-alt="He likes building the whole bridge: clean pipelines on one end, clear answers on the other." data-buddy-action="think">
+      <section class="section page-wrap about" id="about" aria-labelledby="about-title" data-buddy-tag="About" data-buddy-mood="?" data-buddy-message="Now working as a Business Analyst — translating messy spreadsheets into decisions teams trust." data-buddy-alt="B.Tech AI & Data Science (8.17 CGPA) gives him a handy technical edge in stakeholder rooms." data-buddy-action="think">
         <div class="section-heading">
           <p class="section-kicker">A bit about me <span>01 / 06</span></p>
-          <h2 id="about-title">Who I am &amp; what I bring <em>to the table.</em></h2>
+          <h2 id="about-title">How I connect business goals <em>with reliable insight.</em></h2>
         </div>
         <div class="about__body">
-          <p class="about__lead">I bridge the gap between raw data engineering and business decision-making.</p>
+          <p class="about__lead">I bridge the gap between business stakeholders and the data behind their decisions.</p>
           <div class="about__details">
-            <p>I hold a B.Tech in Artificial Intelligence &amp; Data Science (CGPA: 8.17) from Loyola Institute of Technology and Science. I design production-ready ETL/ELT pipelines using Databricks Delta Lake, AWS S3, and PySpark—transforming complex raw data into normalized star schemas and interactive Power BI dashboards.</p>
-            <p>From automating ETL tasks to identifying supply chain bottlenecks, I focus on scalable, data-driven answers to real business problems.</p>
+            <p>Working as a Business Analyst with a B.Tech in Artificial Intelligence &amp; Data Science (CGPA: 8.17) from Loyola Institute of Technology and Science, I focus on translating real business questions into clear KPIs, structured reporting, and practical recommendations.</p>
+            <p>My technical grounding across SQL, Power BI, Python, and modern BI modeling helps me uncover bottlenecks, validate assumptions, and present dashboards teams actually use—from executive summaries to process automation.</p>
           </div>
         </div>
         <div class="strengths">
-          <article class="strength"><span class="strength__number">01</span><h3>Pipeline &amp; schema design</h3><p>Medallion architecture, star schema, normalization</p></article>
-          <article class="strength"><span class="strength__number">02</span><h3>Querying &amp; wrangling</h3><p>Complex SQL, CTEs, window functions, PySpark</p></article>
-          <article class="strength"><span class="strength__number">03</span><h3>Interactive storytelling</h3><p>Power BI DAX, AI/BI dashboards, clear narratives</p></article>
-          <article class="strength"><span class="strength__number">04</span><h3>Process automation</h3><p>Python scripting and thoughtful workflow design</p></article>
+          <article class="strength"><span class="strength__number">01</span><h3>Stakeholder insights &amp; KPIs</h3><p>Requirement framing, KPI design, executive narratives</p></article>
+          <article class="strength"><span class="strength__number">02</span><h3>BI &amp; executive reporting</h3><p>Power BI DAX, AI/BI dashboards, self-serve views</p></article>
+          <article class="strength"><span class="strength__number">03</span><h3>Analysis &amp; querying</h3><p>Complex SQL, CTEs, window functions, Python EDA</p></article>
+          <article class="strength"><span class="strength__number">04</span><h3>Workflow &amp; process design</h3><p>Automation, star schemas, reliable reporting models</p></article>
         </div>
       </section>
 
-      <section class="section section--ruled page-wrap" id="skills" aria-labelledby="skills-title" data-buddy-tag="Toolkit" data-buddy-message="SQL, Python, Databricks, Power BI… wonder which one saves the most hours?" data-buddy-alt="Each tool has a job here — like choosing the right toy for the right cardboard box." data-buddy-action="point">
+      <section class="section section--ruled page-wrap" id="skills" aria-labelledby="skills-title" data-buddy-tag="Expertise" data-buddy-mood="!" data-buddy-message="Power BI, SQL, stakeholder reporting… wonder which skill answers questions fastest?" data-buddy-alt="Every tool here serves one goal: turning raw facts into confident business calls." data-buddy-action="point">
         <div class="section-heading section-heading--row">
           <div>
-            <p class="section-kicker">Tools of the trade <span>02 / 06</span></p>
-            <h2 id="skills-title">A practical <em>toolkit.</em></h2>
+            <p class="section-kicker">Areas of expertise <span>02 / 06</span></p>
+            <h2 id="skills-title">A business-first <em>toolkit.</em></h2>
           </div>
-          <p class="section-intro">The right tool for each step—from messy source files to decision-ready reporting.</p>
+          <p class="section-intro">The right method for each step—from clarifying the business question to delivering decision-ready reporting.</p>
         </div>
         <div class="skill-grid">
-          <article class="skill-card"><span class="skill-card__index">01</span><div class="skill-card__icon" aria-hidden="true">⌘</div><h3>Data &amp; warehousing</h3><p>Reliable foundations for analytics that scale.</p><div class="tags"><span>SQL · MySQL</span><span>Relational design</span><span>Normalization</span><span>Delta Lake</span><span>AWS S3</span></div></article>
-          <article class="skill-card"><span class="skill-card__index">02</span><div class="skill-card__icon" aria-hidden="true">▥</div><h3>Business intelligence</h3><p>Turning a question into a useful, clear answer.</p><div class="tags"><span>Power BI · DAX</span><span>Power Query</span><span>Star schema</span><span>Databricks AI/BI</span><span>Advanced Excel</span></div></article>
-          <article class="skill-card"><span class="skill-card__index">03</span><div class="skill-card__icon" aria-hidden="true">⌘</div><h3>Programming &amp; analytics</h3><p>Exploring data, testing ideas, and finding patterns.</p><div class="tags"><span>Python</span><span>Pandas · NumPy</span><span>Matplotlib · Seaborn</span><span>PySpark</span><span>EDA</span></div></article>
-          <article class="skill-card"><span class="skill-card__index">04</span><div class="skill-card__icon" aria-hidden="true">⤴</div><h3>Engineering &amp; automation</h3><p>Repeatable workflows from ingestion to delivery.</p><div class="tags"><span>Medallion architecture</span><span>ETL / ELT</span><span>Git · GitHub</span><span>VS Code</span><span>Jupyter</span></div></article>
+          <article class="skill-card"><span class="skill-card__index">01</span><div class="skill-card__icon" aria-hidden="true">▥</div><h3>Business intelligence &amp; reporting</h3><p>Turning leadership questions into clear, actionable dashboards.</p><div class="tags"><span>Power BI · DAX</span><span>Power Query</span><span>Databricks AI/BI</span><span>Advanced Excel</span><span>Star schema</span></div></article>
+          <article class="skill-card"><span class="skill-card__index">02</span><div class="skill-card__icon" aria-hidden="true">⌘</div><h3>Business &amp; data analysis</h3><p>Finding patterns, validating hypotheses, and measuring impact.</p><div class="tags"><span>SQL · MySQL</span><span>KPI modeling</span><span>EDA</span><span>Python · Pandas</span><span>Matplotlib · Seaborn</span></div></article>
+          <article class="skill-card"><span class="skill-card__index">03</span><div class="skill-card__icon" aria-hidden="true">⤴</div><h3>Requirements &amp; process workflows</h3><p>Repeatable reporting workflows grounded in clear assumptions.</p><div class="tags"><span>Stakeholder reporting</span><span>Process automation</span><span>Data quality rules</span><span>ETL / ELT concepts</span><span>Documentation</span></div></article>
+          <article class="skill-card"><span class="skill-card__index">04</span><div class="skill-card__icon" aria-hidden="true">◈</div><h3>Supporting data foundations</h3><p>Technical literacy that keeps downstream analysis trustworthy.</p><div class="tags"><span>Relational design</span><span>Normalization</span><span>Delta Lake</span><span>AWS S3</span><span>PySpark</span><span>Git · GitHub</span></div></article>
         </div>
       </section>
 
-      <section class="section section--ruled page-wrap projects" id="projects" aria-labelledby="projects-title" data-buddy-tag="Projects" data-buddy-message="Ooh, four real case studies ahead. Ready to see how messy data actually behaves?" data-buddy-alt="Click any project link if you want to peek behind the curtain on GitHub!" data-buddy-action="present">
+      <section class="section section--ruled page-wrap projects" id="projects" aria-labelledby="projects-title" data-buddy-tag="Case Studies" data-buddy-mood="★" data-buddy-message="Four real case studies ahead — hover the charts or open any case brief to peek closer!" data-buddy-alt="Each brief breaks down the business question, method, and stakeholder takeaways." data-buddy-action="present">
         <div class="section-heading section-heading--row">
           <div>
-            <p class="section-kicker">Selected work <span>03 / 06</span></p>
-            <h2 id="projects-title">A few things <em>made useful.</em></h2>
+            <p class="section-kicker">Selected case studies <span>03 / 06</span></p>
+            <h2 id="projects-title">Analysis turned into <em>actionable clarity.</em></h2>
           </div>
-          <p class="section-intro">End-to-end case studies where engineering meets the questions a business needs answered.</p>
+          <p class="section-intro">Hover any visual to explore key dimensions, or open a full case brief to review the business problem and deliverables.</p>
         </div>
         <div class="project-list">
-          <article class="project-card" data-buddy-tag="Case Study 01" data-buddy-message="787,686 real job postings! Curious which skills actually pay the most?" data-buddy-alt="Four linked MySQL tables power those salary and benefits filters." data-buddy-action="point">
-            <div class="project-card__visual project-card__visual--jobs" aria-hidden="true">
-              <div class="visual-label">US JOB MARKET · 787K+ RECORDS</div>
-              <div class="job-chart"><div class="job-chart__y"><span>$180k</span><span>$120k</span><span>$60k</span></div><div class="job-chart__plot"><span class="job-chart__line"></span><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div class="job-legend"><span><i></i> Data Analyst</span><span><i></i> ML Engineer</span><span class="job-legend__stat">4 linked analytical tables</span></div>
+          <article class="project-card" data-buddy-tag="Case Study 01" data-buddy-mood="!" data-buddy-message="787,686 real job postings! Hover those points to see the hiring dimensions he tracked." data-buddy-alt="Tap Read case brief to see how four MySQL tables support interactive salary filtering." data-buddy-action="point">
+            <div class="project-card__visual project-card__visual--jobs" data-chart-panel>
+              <div class="visual-head">
+                <span class="visual-label">US JOB MARKET · 787K+ POSTINGS</span>
+                <span class="visual-hint">Hover points</span>
+              </div>
+              <div class="job-chart">
+                <div class="job-chart__y"><span>High</span><span>Mid</span><span>Base</span></div>
+                <div class="job-chart__plot">
+                  <span class="job-chart__line" aria-hidden="true"></span>
+                  <button type="button" class="chart-dot job-dot-1" data-tip="Role Mix · Explores demand across Analyst, BI &amp; ML roles" aria-label="Role Mix dimension"></button>
+                  <button type="button" class="chart-dot job-dot-2" data-tip="Salary Benchmarks · Compares pay ranges across titles" aria-label="Salary Benchmarks dimension"></button>
+                  <button type="button" class="chart-dot job-dot-3" data-tip="Location View · Filters hiring hubs &amp; remote trends" aria-label="Location View dimension"></button>
+                  <button type="button" class="chart-dot job-dot-4" data-tip="Benefits Analysis · Tracks perks offered by employers" aria-label="Benefits Analysis dimension"></button>
+                  <button type="button" class="chart-dot job-dot-5" data-tip="Skill Demand · Highlights top requested tools &amp; SQL" aria-label="Skill Demand dimension"></button>
+                  <button type="button" class="chart-dot job-dot-6" data-tip="Company Table · Linked relational view of hiring firms" aria-label="Company Table dimension"></button>
+                </div>
+              </div>
+              <div class="visual-tooltip" role="status" aria-live="polite">4 linked tables · Hover a point to inspect a dimension</div>
+              <div class="job-legend"><span><i></i> Demand trend</span><span><i></i> Key dimension</span><span class="job-legend__stat">787,686 records</span></div>
             </div>
             <div class="project-card__content">
-              <div class="project-card__top"><span>CASE STUDY 01</span><span>SQL ANALYTICS · MARKET INTELLIGENCE</span></div>
-              <h3>US Job Market Analysis <em>&amp; ETL Cleaning Engine</em></h3>
-              <p class="project-card__pitch">An end-to-end SQL and Power BI analysis of 787,686 real-world job postings.</p>
-              <ul><li>Loaded the dataset into MySQL and organized job, company, and skills data across four linked analytical tables.</li><li>Used SQL queries and Python charts to explore job roles, salaries, locations, benefits, and skill demand.</li><li>Built an interactive Power BI dashboard with role, location, salary, and benefits filters.</li></ul>
-              <div class="project-card__bottom"><div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span>CTEs</span><span>Window functions</span></div><a class="text-link" href="https://github.com/jebasagnel/data-jobs-analytics" target="_blank" rel="noopener noreferrer">View project &amp; visuals <span aria-hidden="true">↗</span></a></div>
+              <div class="project-card__top"><span>CASE STUDY 01</span><span>MARKET INTELLIGENCE · SQL &amp; BI</span></div>
+              <h3>US Job Market Analysis <em>&amp; Workforce Insights</em></h3>
+              <p class="project-card__pitch">Structured SQL and Power BI market study of 787,686 real-world job postings.</p>
+              <ul><li>Organized job, company, and skills records across four linked MySQL tables to answer hiring and compensation questions cleanly.</li><li>Analyzed role demand, salary ranges, locations, benefits, and core skill requirements using SQL and Python visuals.</li><li>Delivered an interactive Power BI report with role, location, salary, and benefits filters for fast exploration.</li></ul>
+              <div class="project-card__bottom">
+                <div class="tags"><span>SQL</span><span>Power BI</span><span>Python</span><span>CTEs</span><span>Window functions</span></div>
+                <div class="project-card__links">
+                  <button class="button-link" type="button" data-open-case="0">Read case brief <span aria-hidden="true">→</span></button>
+                  <a class="text-link" href="https://github.com/jebasagnel/data-jobs-analytics" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <article class="project-card" data-buddy-tag="Case Study 02" data-buddy-message="Medallion Architecture + SCD Type 2 — ever wondered how data remembers its past?" data-buddy-alt="Bronze cleans it, Silver shapes it, Gold serves it straight to Databricks AI/BI!" data-buddy-action="think">
-            <div class="project-card__visual project-card__visual--pipeline" aria-hidden="true">
-              <div class="visual-label">ATLIQON · SALES INTELLIGENCE</div>
-              <div class="visual-flow"><span>BRONZE</span><i></i><span>SILVER</span><i></i><span>GOLD</span></div>
-              <div class="visual-chart"><div class="visual-chart__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-chart__axis"><span>JAN</span><span>APR</span><span>JUL</span><span>OCT</span></div></div>
-              <div class="visual-note"><strong>SCD TYPE 2</strong><span>dimension history</span></div>
+          <article class="project-card" data-buddy-tag="Case Study 02" data-buddy-mood="?" data-buddy-message="Bronze → Silver → Gold! Click a layer to see how raw sales turn into leadership KPIs." data-buddy-alt="SCD Type 2 remembers past changes so historical sales comparisons stay honest." data-buddy-action="think">
+            <div class="project-card__visual project-card__visual--pipeline" data-chart-panel>
+              <div class="visual-head">
+                <span class="visual-label">ATLIQON · SALES INTELLIGENCE</span>
+                <span class="visual-hint">Click layers / hover bars</span>
+              </div>
+              <div class="visual-flow" role="group" aria-label="Medallion architecture layers">
+                <button type="button" class="flow-btn is-selected" data-tip="Bronze Layer · Captures raw sales feeds reliably from AWS S3">BRONZE</button>
+                <i aria-hidden="true"></i>
+                <button type="button" class="flow-btn" data-tip="Silver Layer · Cleans records &amp; tracks SCD Type 2 history via Delta MERGE">SILVER</button>
+                <i aria-hidden="true"></i>
+                <button type="button" class="flow-btn" data-tip="Gold Layer · Business-ready star schema powering AI/BI &amp; Genie answers">GOLD</button>
+              </div>
+              <div class="visual-chart">
+                <div class="visual-chart__bars">
+                  <button type="button" class="bar-btn" data-tip="Jan · Baseline seasonal sales tracking" aria-label="January"></button>
+                  <button type="button" class="bar-btn" data-tip="Feb · Incremental Delta MERGE updates" aria-label="February"></button>
+                  <button type="button" class="bar-btn" data-tip="Mar · Quarter-end rollup readiness" aria-label="March"></button>
+                  <button type="button" class="bar-btn" data-tip="Apr · Regional channel mix checks" aria-label="April"></button>
+                  <button type="button" class="bar-btn" data-tip="May · Product performance slicing" aria-label="May"></button>
+                  <button type="button" class="bar-btn" data-tip="Jun · Mid-year KPI benchmark review" aria-label="June"></button>
+                  <button type="button" class="bar-btn" data-tip="Jul · Historical SCD2 comparisons" aria-label="July"></button>
+                  <button type="button" class="bar-btn is-peak" data-tip="Aug · Peak insight focus on AI/BI layer" aria-label="August"></button>
+                  <button type="button" class="bar-btn" data-tip="Sep · Stakeholder self-serve Q&amp;A" aria-label="September"></button>
+                  <button type="button" class="bar-btn" data-tip="Oct · Pre-peak inventory planning" aria-label="October"></button>
+                  <button type="button" class="bar-btn" data-tip="Nov · Trend monitoring via Gold views" aria-label="November"></button>
+                  <button type="button" class="bar-btn" data-tip="Dec · Annual executive scorecard" aria-label="December"></button>
+                </div>
+                <div class="visual-chart__axis"><span>JAN</span><span>APR</span><span>JUL</span><span>OCT</span></div>
+              </div>
+              <div class="visual-tooltip" role="status" aria-live="polite">Bronze Layer · Captures raw sales feeds reliably from AWS S3</div>
+              <div class="visual-note"><strong>SCD TYPE 2</strong><span>tracks historical dimension changes</span></div>
             </div>
             <div class="project-card__content">
-              <div class="project-card__top"><span>CASE STUDY 02</span><span>DATA ENGINEERING · BI</span></div>
-              <h3>AtliQon BI 360 <em>Sales Analytics Pipeline</em></h3>
-              <p class="project-card__pitch">End-to-end enterprise sales analytics via Medallion Architecture.</p>
-              <ul><li>Built Bronze, Silver, and Gold ETL pipelines on Databricks and AWS S3, delivering Gold-layer star schemas for reporting.</li><li>Created interactive Databricks AI/BI dashboards and Genie analytics on the Gold serving layer.</li><li>Implemented incremental Delta MERGE processing and SCD Type 2 tracking for dimensional history.</li></ul>
-              <div class="project-card__bottom"><div class="tags"><span>Databricks</span><span>PySpark</span><span>AWS S3</span><span>SQL</span><span>AI/BI</span></div><a class="text-link" href="https://github.com/jebasagnel/AtliQon-BI-360-Sales-Analytics" target="_blank" rel="noopener noreferrer">View project &amp; visuals <span aria-hidden="true">↗</span></a></div>
+              <div class="project-card__top"><span>CASE STUDY 02</span><span>SALES BI · ENTERPRISE ANALYTICS</span></div>
+              <h3>AtliQon BI 360 <em>Sales Performance &amp; BI</em></h3>
+              <p class="project-card__pitch">Decision-ready sales intelligence built on clean Bronze, Silver, and Gold layers.</p>
+              <ul><li>Structured raw sales data into Gold-layer star schemas so business teams could slice revenue and performance consistently.</li><li>Built interactive Databricks AI/BI dashboards and Genie Q&amp;A views for faster stakeholder answers.</li><li>Supported accurate historical comparisons with incremental Delta MERGE and SCD Type 2 dimension tracking.</li></ul>
+              <div class="project-card__bottom">
+                <div class="tags"><span>AI/BI</span><span>SQL</span><span>Star schema</span><span>Databricks</span><span>PySpark</span></div>
+                <div class="project-card__links">
+                  <button class="button-link" type="button" data-open-case="1">Read case brief <span aria-hidden="true">→</span></button>
+                  <a class="text-link" href="https://github.com/jebasagnel/AtliQon-BI-360-Sales-Analytics" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <article class="project-card" data-buddy-tag="Case Study 03" data-buddy-message="99K orders and real delivery delays… what patterns hide in late shipments?" data-buddy-alt="Three focused Power BI pages: Executive, Sales &amp; Product, and Delivery." data-buddy-action="present">
-            <div class="project-card__visual project-card__visual--ecommerce" aria-hidden="true">
-              <div class="visual-label">BRAZILIAN E-COMMERCE · 99K ORDERS</div>
-              <div class="commerce-kpis"><div><span>ORDERS</span><strong>99,441</strong><i><b></b></i></div><div><span>ORDER ITEMS</span><strong>112,650</strong><i><b></b></i></div></div>
-              <div class="commerce-map"><span>SP</span><span>RJ</span><span>MG</span><span>BA</span><span>PR</span><span>RS</span><span>SC</span><span>GO</span><span>PE</span><span>CE</span></div>
+          <article class="project-card" data-buddy-tag="Case Study 03" data-buddy-mood="✦" data-buddy-message="99K orders across Brazil! Tap a state code or KPI box to inspect the scope." data-buddy-alt="Documenting row-grain caveats keeps stakeholders from misreading totals." data-buddy-action="present">
+            <div class="project-card__visual project-card__visual--ecommerce" data-chart-panel>
+              <div class="visual-head">
+                <span class="visual-label">BRAZILIAN E-COMMERCE · OLIST</span>
+                <span class="visual-hint">Hover KPIs / states</span>
+              </div>
+              <div class="commerce-kpis">
+                <button type="button" class="kpi-btn" data-tip="Order Grain · 99,441 unique customer orders tracked end-to-end"><span>ORDERS</span><strong>99,441</strong><i><b></b></i></button>
+                <button type="button" class="kpi-btn" data-tip="Item Grain · 112,650 line items analyzed for product &amp; delivery mix"><span>ORDER ITEMS</span><strong>112,650</strong><i><b></b></i></button>
+              </div>
+              <div class="commerce-map" role="group" aria-label="Highlighted marketplace states">
+                <button type="button" class="state-btn" data-tip="SP (São Paulo) · Major hub across Executive &amp; Delivery views">SP</button>
+                <button type="button" class="state-btn" data-tip="RJ (Rio de Janeiro) · Key delivery &amp; customer experience market">RJ</button>
+                <button type="button" class="state-btn" data-tip="MG (Minas Gerais) · Core regional sales performance segment">MG</button>
+                <button type="button" class="state-btn" data-tip="BA (Bahia) · Included in regional transit-time comparisons">BA</button>
+                <button type="button" class="state-btn" data-tip="PR (Paraná) · Tracked for order volume &amp; fulfillment speed">PR</button>
+                <button type="button" class="state-btn" data-tip="RS (Rio Grande do Sul) · Compared on late-delivery rates">RS</button>
+                <button type="button" class="state-btn" data-tip="SC (Santa Catarina) · Part of regional Power BI drilldowns">SC</button>
+                <button type="button" class="state-btn" data-tip="GO (Goiás) · Monitored for regional customer experience">GO</button>
+                <button type="button" class="state-btn" data-tip="PE (Pernambuco) · Included in cross-state logistics views">PE</button>
+                <button type="button" class="state-btn" data-tip="CE (Ceará) · Regional shipping SLA comparison market">CE</button>
+              </div>
+              <div class="visual-tooltip" role="status" aria-live="polite">3 Power BI pages: Executive · Sales &amp; Product · Delivery</div>
               <div class="visual-note"><strong>3 PAGES</strong><span>executive · sales · delivery</span></div>
             </div>
             <div class="project-card__content">
               <div class="project-card__top"><span>CASE STUDY 03</span><span>BUSINESS INTELLIGENCE · LOGISTICS</span></div>
-              <h3>Brazilian E-Commerce <em>BI &amp; Logistics Dashboard</em></h3>
-              <p class="project-card__pitch">Customer behavior and delivery analytics from the Brazilian Olist marketplace.</p>
-              <ul><li>Built a MySQL raw/staging workflow and Power BI semantic model around 99,441 orders and 112,650 order-item rows.</li><li>Created Executive, Sales &amp; Product, and Delivery &amp; Experience dashboard pages.</li><li>Documented data-quality assumptions and row-grain caveats to support reliable reporting.</li></ul>
-              <div class="project-card__bottom"><div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data modeling</span></div><a class="text-link" href="https://github.com/jebasagnel/E-Commerce-BI" target="_blank" rel="noopener noreferrer">View project &amp; visuals <span aria-hidden="true">↗</span></a></div>
+              <h3>Brazilian E-Commerce <em>BI &amp; Delivery Experience</em></h3>
+              <p class="project-card__pitch">Customer behavior, revenue mix, and fulfillment analysis on the Olist marketplace.</p>
+              <ul><li>Built a clean MySQL staging layer and Power BI semantic model around 99,441 orders and 112,650 order-item rows.</li><li>Designed Executive, Sales &amp; Product, and Delivery &amp; Experience pages tailored for decision-makers.</li><li>Documented data-quality assumptions and row-grain caveats to ensure stakeholders interpret KPIs reliably.</li></ul>
+              <div class="project-card__bottom">
+                <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>KPI modeling</span></div>
+                <div class="project-card__links">
+                  <button class="button-link" type="button" data-open-case="2">Read case brief <span aria-hidden="true">→</span></button>
+                  <a class="text-link" href="https://github.com/jebasagnel/E-Commerce-BI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <article class="project-card" data-buddy-tag="Case Study 04" data-buddy-message="That sharp 2020 cliff tells a whole story. Wonder how fast riders came back?" data-buddy-alt="25 years of Chicago transit data — weekday rush vs. weekend rides!" data-buddy-action="point">
-            <div class="project-card__visual project-card__visual--cta" aria-hidden="true">
-              <div class="visual-label">CHICAGO CTA · 1.3M+ DAILY RECORDS</div>
+          <article class="project-card" data-buddy-tag="Case Study 04" data-buddy-mood="!" data-buddy-message="Hover those nodes to trace 25 years of Chicago transit — especially that 2020 drop!" data-buddy-alt="Weekday vs. weekend demand patterns reveal how city habits shifted after 2020." data-buddy-action="point">
+            <div class="project-card__visual project-card__visual--cta" data-chart-panel>
+              <div class="visual-head">
+                <span class="visual-label">CHICAGO CTA · 1.3M+ DAILY RECORDS</span>
+                <span class="visual-hint">Hover milestones</span>
+              </div>
               <div class="cta-chart">
-                <svg viewBox="0 0 440 180" preserveAspectRatio="none">
+                <svg viewBox="0 0 440 180" preserveAspectRatio="xMidYMid meet">
                   <path class="cta-chart__grid" d="M36 24H430M36 61H430M36 98H430M36 135H430"/>
                   <path class="cta-chart__trend" d="M40 92 64 90 88 96 112 101 136 83 160 68 184 78 208 59 232 53 256 38 280 19 304 10 328 16 352 7 368 2"/>
                   <path class="cta-chart__pandemic" d="M368 2 384 122"/>
                   <path class="cta-chart__recovery" d="M384 122 400 116 414 86 422 70 430 54"/>
-                  <circle class="cta-chart__marker" cx="368" cy="2" r="4"/>
-                  <circle class="cta-chart__marker cta-chart__marker--shock" cx="384" cy="122" r="4"/>
-                  <circle class="cta-chart__marker" cx="430" cy="54" r="4"/>
+                  <circle class="cta-chart__marker cta-node" tabindex="0" cx="40" cy="92" r="5" data-tip="2000 Baseline · Long-term tracking of station ridership &amp; day types"/>
+                  <circle class="cta-chart__marker cta-node" tabindex="0" cx="368" cy="2" r="5" data-tip="Pre-2020 Peak · Mature weekday commuter demand across the network"/>
+                  <circle class="cta-chart__marker cta-chart__marker--shock cta-node" tabindex="0" cx="384" cy="122" r="5.5" data-tip="2020 Shock · Sharp drop in daily transit rides across Chicago stations"/>
+                  <circle class="cta-chart__marker cta-node" tabindex="0" cx="430" cy="54" r="5" data-tip="2025 Recovery · Gradual rebound comparing weekday vs. weekend travel"/>
                   <text x="36" y="164">2000</text><text x="270" y="164">2015</text><text x="360" y="164">2020</text><text x="430" y="164" text-anchor="end">2025</text>
                 </svg>
               </div>
+              <div class="visual-tooltip" role="status" aria-live="polite">2000–25 · Hover any milestone marker on the line</div>
               <div class="visual-note"><strong>2000–25</strong><span>ridership trends, shock &amp; recovery</span></div>
             </div>
             <div class="project-card__content">
-              <div class="project-card__top"><span>CASE STUDY 04</span><span>PYTHON ANALYTICS · URBAN MOBILITY</span></div>
-              <h3>Chicago CTA <em>Transit Ridership Analysis</em></h3>
-              <p class="project-card__pitch">A city-scale analysis of more than 1.3 million daily CTA station ridership records.</p>
-              <ul><li>Cleaned the dataset and engineered year, month, day-type, and direction features for analysis.</li><li>Compared historical demand, seasonal patterns, weekday and weekend travel, and station rankings.</li><li>Examined the 2020 ridership drop and subsequent recovery across Chicago’s transit network.</li></ul>
-              <div class="project-card__bottom"><div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span></div><a class="text-link" href="https://github.com/jebasagnel/chicago-cta-ridership-analysis" target="_blank" rel="noopener noreferrer">View project &amp; visuals <span aria-hidden="true">↗</span></a></div>
+              <div class="project-card__top"><span>CASE STUDY 04</span><span>OPERATIONAL ANALYTICS · MOBILITY</span></div>
+              <h3>Chicago CTA <em>Transit Demand &amp; Recovery</em></h3>
+              <p class="project-card__pitch">Long-horizon demand analysis covering 1.3M+ daily CTA station ridership records.</p>
+              <ul><li>Cleaned raw records and created calendar, day-type, and direction attributes to examine operational demand.</li><li>Compared seasonality, weekday vs. weekend commuting shifts, and top-volume station rankings.</li><li>Quantified the 2020 disruption and recovery trajectory to support clear mobility trend storytelling.</li></ul>
+              <div class="project-card__bottom">
+                <div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Trend analysis</span><span>Visualization</span></div>
+                <div class="project-card__links">
+                  <button class="button-link" type="button" data-open-case="3">Read case brief <span aria-hidden="true">→</span></button>
+                  <a class="text-link" href="https://github.com/jebasagnel/chicago-cta-ridership-analysis" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="section section--ruled page-wrap" id="experience" aria-labelledby="experience-title" data-buddy-tag="Experience" data-buddy-message="He built a Telegram bot to fetch files automatically? Clever little shortcut!" data-buddy-alt="From real-estate ML preprocessing to office automation — always shipping practical fixes." data-buddy-action="walk">
+      <section class="section section--ruled page-wrap" id="experience" aria-labelledby="experience-title" data-buddy-tag="Experience" data-buddy-mood="♪" data-buddy-message="A Telegram bot that saved admin staff manual file hunts? Love a clever process fix!" data-buddy-alt="From valuation modeling to workflow automation — practical outcomes every time." data-buddy-action="walk">
         <div class="section-heading section-heading--row">
           <div>
             <p class="section-kicker">Where I’ve contributed <span>04 / 06</span></p>
-            <h2 id="experience-title">Learning by <em>doing.</em></h2>
+            <h2 id="experience-title">Learning by <em>solving.</em></h2>
           </div>
-          <p class="section-intro">Hands-on experience building useful tools, preparing data, and measuring what works.</p>
+          <p class="section-intro">Hands-on experience improving real workflows, preparing business datasets, and measuring outcomes.</p>
         </div>
         <div class="timeline">
-          <article class="timeline-item"><div class="timeline-item__date">SUMMER INTERNSHIP</div><div class="timeline-item__body"><h3>AI/ML Summer Intern <span>· AK Info-Park</span></h3><p>Developed Python and Pandas preprocessing pipelines for real-estate valuation, handling missing values and outliers. Prepared features and evaluated regression and neural network models for property price estimation.</p><div class="tags"><span>Python</span><span>Pandas</span><span>Data preprocessing</span><span>Regression</span></div></div></article>
-          <article class="timeline-item"><div class="timeline-item__date">DATA &amp; AUTOMATION</div><div class="timeline-item__body"><h3>Data &amp; Automation Intern <span>· G-TEC Computer Education</span></h3><p>Engineered a Python Telegram bot to automate file indexing and document retrieval workflows for administrative use.</p><div class="tags"><span>Python</span><span>Automation</span><span>Telegram bot</span><span>Workflow design</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-item__date">SUMMER INTERNSHIP</div><div class="timeline-item__body"><h3>AI/ML Summer Intern <span>· AK Info-Park</span></h3><p>Prepared real-estate valuation datasets in Python and Pandas, addressing missing values and outliers to improve analytical reliability. Structured business features and evaluated regression and neural network models for property price estimation.</p><div class="tags"><span>Business valuation data</span><span>Python</span><span>Pandas</span><span>Data quality</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-item__date">OPERATIONS &amp; AUTOMATION</div><div class="timeline-item__body"><h3>Data &amp; Automation Intern <span>· G-TEC Computer Education</span></h3><p>Streamlined administrative document lookup by engineering a Python Telegram bot that automated file indexing and fast retrieval for staff workflows.</p><div class="tags"><span>Process improvement</span><span>Automation</span><span>Workflow design</span><span>Python</span></div></div></article>
         </div>
       </section>
 
-      <section class="section section--ruled page-wrap education" id="education" aria-labelledby="education-title" data-buddy-tag="Learning" data-buddy-message="B.Tech roots plus IBM &amp; Grade A certs — always chasing the next question." data-buddy-alt="Fun fact: curiosity is basically an infinite loop that never hits a timeout." data-buddy-action="think">
+      <section class="section section--ruled page-wrap education" id="education" aria-labelledby="education-title" data-buddy-tag="Learning" data-buddy-mood="?" data-buddy-message="Strong analytical roots — B.Tech (8.17), IBM Python cert, and Grade A Analytics." data-buddy-alt="Good business analysts never stop asking why a metric moved!" data-buddy-action="think">
         <div class="section-heading section-heading--row">
           <div>
-            <p class="section-kicker">Foundations &amp; learning <span>05 / 06</span></p>
+            <p class="section-kicker">Foundations &amp; credentials <span>05 / 06</span></p>
             <h2 id="education-title">A curious <em>mind.</em></h2>
           </div>
         </div>
@@ -282,41 +393,120 @@
         </div>
       </section>
 
-      <section class="contact page-wrap" id="contact" aria-labelledby="contact-title" data-buddy-tag="Say Hello" data-buddy-message="Got a curious data puzzle for Jebas? Say hi before I knock this mouse off the desk!" data-buddy-alt="WhatsApp or email both work — I’ll keep purring while he replies." data-buddy-action="wave">
-        <div class="contact__top"><p class="section-kicker">The next chapter <span>06 / 06</span></p><span class="contact__availability"><span class="availability-dot"></span> Open to opportunities</span></div>
+      <section class="contact page-wrap" id="contact" aria-labelledby="contact-title" data-buddy-tag="Say Hello" data-buddy-mood="♥" data-buddy-message="Want to talk BI, KPIs, or a smart business question? Say hi before I nap on the keyboard!" data-buddy-alt="Hit Copy email for a quick paste, or message Jebas on WhatsApp." data-buddy-action="wave">
+        <div class="contact__top"><p class="section-kicker">Let’s connect <span>06 / 06</span></p><span class="contact__availability"><span class="availability-dot"></span> Business Analyst · Open to conversations</span></div>
         <div class="contact__body">
-          <div><h2 id="contact-title">Let’s make data <em>make sense.</em></h2><p>Seeking Data Analyst, BI Analyst, Analytics Engineer, and Junior Data Engineer roles in Chennai, Tamil Nadu, or remote / relocation opportunities.</p></div>
-          <div class="contact__actions"><a class="button button--light" href="https://wa.me/919028744564?text=Hi%20Jebas%2C%20I%20came%20across%20your%20portfolio." target="_blank" rel="noopener noreferrer">Message on WhatsApp <span aria-hidden="true">↗</span></a><a class="button button--light" href="mailto:jebasagnel02@gmail.com?subject=Hello%20Agnel&amp;body=Hi%20Agnel%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.%0A">Email Agnel <span aria-hidden="true">↗</span></a><a class="contact__phone" href="tel:+919028744564">+91 90287 44564</a></div>
+          <div><h2 id="contact-title">Let’s make business data <em>make sense.</em></h2><p>Currently working as a Business Analyst—always glad to connect on business intelligence, reporting strategy, stakeholder analytics, and thoughtful collaborations.</p></div>
+          <div class="contact__actions">
+            <a class="button button--light" href="https://wa.me/919028744564?text=Hi%20Jebas%2C%20I%20came%20across%20your%20Business%20Analyst%20portfolio." target="_blank" rel="noopener noreferrer">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="button button--light" href="mailto:jebasagnel02@gmail.com?subject=Hello%20Jebas&amp;body=Hi%20Jebas%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.%0A">Email Jebas <span aria-hidden="true">↗</span></a>
+            <button class="button button--contact-ghost" type="button" data-copy-email="jebasagnel02@gmail.com">Copy email address</button>
+            <a class="contact__phone" href="tel:+919028744564">+91 90287 44564</a>
+          </div>
         </div>
-        <div class="contact__bottom"><a href="mailto:jebasagnel02@gmail.com">jebasagnel02@gmail.com</a><span>Chennai, Tamil Nadu · Open to remote / relocation</span></div>
+        <div class="contact__bottom"><a href="mailto:jebasagnel02@gmail.com">jebasagnel02@gmail.com</a><span>Business Analyst · Chennai, Tamil Nadu</span></div>
       </section>
     </main>
 
     <footer class="footer page-wrap">
       <a class="brand brand--footer" href="#top"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27V6M16 26C14.3 18.5 10 14.1 4.5 12M16 26c1.3-7.7 5.2-12.1 11.5-14M16 18c-.7-4.8-2.4-8.1-5.4-10.8M16 17c.8-4.5 2.6-7.6 5.4-10" /></svg></span><span class="brand__name">Jebas Agnel</span></a>
-      <p>Thoughtful data work, from source to story.</p>
-      <a class="back-to-top" href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+      <p>Clear business thinking, from question to decision.</p>
+      <div class="footer__links">
+        <button class="footer__replay" type="button" data-replay-intro>Replay meadow intro <span aria-hidden="true">↺</span></button>
+        <a class="back-to-top" href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+      </div>
       <span class="footer__copyright">© <span id="year">2026</span> Jebas Agnel · “Aesthetic” by <a href="https://commons.wikimedia.org/wiki/File:DreamHeaven_-_Aesthetic.ogg" target="_blank" rel="noopener noreferrer">DreamHeaven</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · MP3 fallback converted for compatibility</span>
     </footer>
     </div>
+
     <div class="edge-light" aria-hidden="true">
       <span class="edge-light__segment edge-light__segment--top"></span>
       <span class="edge-light__segment edge-light__segment--right"></span>
       <span class="edge-light__segment edge-light__segment--bottom"></span>
       <span class="edge-light__segment edge-light__segment--left"></span>
     </div>
+
     <aside class="buddy buddy--speaking" id="portfolio-buddy" aria-label="Jebas’s cat companion">
       <div class="buddy__bubble" id="buddy-message" role="status" aria-live="polite">
         <div class="buddy__head">
           <span class="buddy__tag" id="buddy-tag">Welcome</span>
           <button class="buddy__dismiss" type="button" aria-label="Hide comment for this section" title="Hide comment">×</button>
         </div>
-        <p class="buddy__copy">Curious how raw noise turns into clear insight? Let’s take a peek together.</p>
+        <p class="buddy__copy">Curious how business questions turn into clear decisions? Let’s take a peek together.</p>
       </div>
       <button class="buddy__character" type="button" aria-label="Curious cat companion. Click for another note." aria-controls="buddy-message" aria-expanded="true" title="Click for another curious note">
+        <span class="buddy__pulse" aria-hidden="true"></span>
         <img class="buddy__figure" src="./assets/images/portfolio-cat.webp" alt="" draggable="false">
       </button>
     </aside>
+
+    <!-- Slide-over Case Study Detail Drawer -->
+    <div class="overlay" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <div class="overlay__backdrop" data-close-overlay></div>
+      <aside class="drawer">
+        <div class="drawer__head">
+          <span class="drawer__kicker" id="drawer-kicker">CASE STUDY 01</span>
+          <button class="icon-close" type="button" data-close-overlay aria-label="Close case brief">×</button>
+        </div>
+        <div class="drawer__body">
+          <h2 id="drawer-title"></h2>
+          <p class="drawer__pitch" id="drawer-pitch"></p>
+          <div class="drawer__section">
+            <h3>Business Question</h3>
+            <p id="drawer-question"></p>
+          </div>
+          <div class="drawer__section">
+            <h3>Analytical Flow</h3>
+            <div class="drawer__steps" id="drawer-steps"></div>
+          </div>
+          <div class="drawer__section">
+            <h3>Key Deliverables &amp; Highlights</h3>
+            <ul id="drawer-highlights"></ul>
+          </div>
+          <div class="drawer__section">
+            <h3>Tools &amp; Methods</h3>
+            <div class="tags" id="drawer-tags"></div>
+          </div>
+        </div>
+        <div class="drawer__foot">
+          <div class="drawer__nav">
+            <button class="drawer__step-btn" type="button" id="drawer-prev">← Prev</button>
+            <button class="drawer__step-btn" type="button" id="drawer-next">Next →</button>
+          </div>
+          <a class="button button--small button--dark" id="drawer-github" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- In-page Résumé Preview Modal (rendered via PDF.js canvas — never blocked by Chrome) -->
+    <div class="overlay overlay--center" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+      <div class="overlay__backdrop" data-close-overlay></div>
+      <div class="resume-sheet">
+        <div class="resume-sheet__head">
+          <div>
+            <span class="drawer__kicker">RÉSUMÉ PREVIEW</span>
+            <h2 id="resume-modal-title">Jebas Agnel — Résumé</h2>
+            <p class="resume-sheet__meta" id="resume-meta">Loading latest PDF from your resume folder…</p>
+          </div>
+          <div class="resume-sheet__actions">
+            <div class="resume-zoom" role="group" aria-label="Zoom controls">
+              <button type="button" class="resume-zoom__btn" id="resume-zoom-out" aria-label="Zoom out">−</button>
+              <span class="resume-zoom__val" id="resume-zoom-val">100%</span>
+              <button type="button" class="resume-zoom__btn" id="resume-zoom-in" aria-label="Zoom in">+</button>
+            </div>
+            <a class="button button--small button--dark" data-resume-download href="./New%20Resume%20Box/Jebas-Agnel-Resume.pdf" download="Jebas-Agnel-Resume.pdf">Download PDF <span aria-hidden="true">↗</span></a>
+            <button class="icon-close" type="button" data-close-overlay aria-label="Close résumé preview">×</button>
+          </div>
+        </div>
+        <div class="resume-sheet__viewer" id="resume-viewer" tabindex="0" aria-label="Résumé document pages">
+          <div class="resume-sheet__status" id="resume-status">Loading résumé preview…</div>
+          <div class="resume-sheet__pages" id="resume-pages"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
     <audio id="ambient-audio" preload="none" aria-hidden="true" tabindex="-1">
       <source src="./assets/audio/aesthetic-ambient.ogg" type="audio/ogg; codecs=vorbis">
       <source src="./assets/audio/aesthetic-ambient.mp3" type="audio/mpeg">

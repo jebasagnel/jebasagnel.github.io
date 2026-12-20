@@ -1,5 +1,6 @@
-Drop or copy your latest PDF résumé into this folder and replace the existing file.
-Keep the exact filename: Jebas-Agnel-Resume.pdf
+Drop or copy your latest PDF résumé into this folder and remove the older file.
+Any single PDF filename works — the portfolio automatically detects, previews, and
+downloads whichever PDF is currently in this folder.
 
-After replacing it, commit and push the change to GitHub. The portfolio deploys
-automatically after the change is pushed.
+(For GitHub Pages static fallback without the Node server, keeping the name
+Jebas-Agnel-Resume.pdf ensures the static link works there too.)
