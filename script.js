@@ -227,35 +227,44 @@ themeToggle?.addEventListener("click", () => {
   }
 });
 
-if (soundToggle && ambientAudio) {
-  const musicVolume = 0.18;
-  const musicStartVolume = 0.12;
-  let fadeFrame;
+if (soundToggle) {
+  // Subtle, refined, adult-editorial Web Audio ambient soundscape
+  // (warm low-pass major-9th felt pad chords + gentle whisper-quiet air — never intrusive)
+  const CHORD_VOICINGS = [
+    [174.61, 220.0, 261.63, 329.63, 392.0], // Fmaj9
+    [164.81, 196.0, 246.94, 293.66, 392.0], // Em7(add9)
+    [146.83, 220.0, 261.63, 329.63, 349.23], // Dm9
+    [130.81, 196.0, 246.94, 293.66, 329.63], // Cmaj9
+  ];
 
-  ambientAudio.volume = musicStartVolume;
+  let audioCtx = null;
+  let masterGain = null;
+  let padTimer = null;
+  let chordStep = 0;
+  let isPlaying = false;
+  let isMuted = false;
+
+  const TARGET_LEVEL = 0.095; // Deliberately quiet, blends smoothly in background
 
   const postAudioState = () => {
-    if (!creativeEntryFrame?.contentWindow) {
-      return;
-    }
+    if (!creativeEntryFrame?.contentWindow) return;
     creativeEntryFrame.contentWindow.postMessage({
       type: "portfolio-audio-state",
-      playing: !ambientAudio.paused,
-      muted: ambientAudio.muted,
+      playing: isPlaying,
+      muted: isMuted,
       blocked: soundToggle.classList.contains("sound-toggle--blocked"),
     }, getTargetOrigin());
   };
 
   const updateSoundToggle = () => {
-    const isPlaying = !ambientAudio.paused;
-    const isAudible = isPlaying && !ambientAudio.muted;
+    const isAudible = isPlaying && !isMuted;
     const label = !isPlaying
-      ? "Play background music"
+      ? "Play ambient soundscape"
       : isAudible
-        ? "Mute background music"
-        : "Unmute background music";
+        ? "Mute ambient soundscape"
+        : "Unmute ambient soundscape";
     const title = !isPlaying && soundToggle.classList.contains("sound-toggle--blocked")
-      ? "Autoplay is blocked; tap here to start the music"
+      ? "Tap to start subtle ambient music"
       : label;
 
     soundToggle.setAttribute("aria-label", label);
@@ -264,61 +273,119 @@ if (soundToggle && ambientAudio) {
     postAudioState();
   };
 
-  const fadeMusicIn = () => {
-    window.cancelAnimationFrame(fadeFrame);
-    const startingVolume = Math.min(ambientAudio.volume, musicVolume);
-    let fadeStartedAt;
+  const schedulePadChord = () => {
+    if (!audioCtx || !masterGain || audioCtx.state !== "running") return;
+    const now = audioCtx.currentTime;
+    const notes = CHORD_VOICINGS[chordStep % CHORD_VOICINGS.length];
+    chordStep += 1;
 
-    const fade = (timestamp) => {
-      if (fadeStartedAt === undefined) {
-        fadeStartedAt = timestamp;
-      }
-      const progress = Math.min((timestamp - fadeStartedAt) / 1800, 1);
-      ambientAudio.volume = startingVolume + (musicVolume - startingVolume) * progress;
-      if (progress < 1) {
-        fadeFrame = window.requestAnimationFrame(fade);
-      } else {
-        fadeFrame = undefined;
-      }
-    };
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const voiceGain = audioCtx.createGain();
 
-    fadeFrame = window.requestAnimationFrame(fade);
-  };
+      // Blend warm sine fundamentals with subtle soft triangle shimmer
+      osc.type = idx === notes.length - 1 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime((idx % 2 === 0 ? -3.5 : 3.5), now);
 
-  const tryPlayAmbientAudio = () => {
-    ambientAudio.play().then(() => {
-      soundToggle.classList.remove("sound-toggle--blocked");
-      fadeMusicIn();
-      updateSoundToggle();
-    }).catch((error) => {
-      const autoplayBlocked = error.name === "NotAllowedError";
-      const label = autoplayBlocked ? "Play background music" : "Background music unavailable";
-      soundToggle.setAttribute("aria-label", label);
-      soundToggle.setAttribute("title", autoplayBlocked ? "Autoplay is blocked; click to start the music" : label);
-      soundToggle.setAttribute("aria-pressed", "false");
-      soundToggle.classList.toggle("sound-toggle--blocked", autoplayBlocked);
-      if (!autoplayBlocked) {
-        soundToggle.disabled = true;
-        console.error("Background music could not be played.", error);
-      }
-      postAudioState();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(idx < 2 ? 420 : 680, now);
+      filter.Q.setValueAtTime(0.6, now);
+
+      const peak = idx === 0 ? 0.28 : (idx === notes.length - 1 ? 0.09 : 0.16);
+      voiceGain.gain.setValueAtTime(0.0001, now);
+      voiceGain.gain.linearRampToValueAtTime(peak, now + 3.2 + idx * 0.18);
+      voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + 11.4);
+
+      osc.connect(filter);
+      filter.connect(voiceGain);
+      voiceGain.connect(masterGain);
+
+      osc.start(now + idx * 0.08);
+      osc.stop(now + 11.8);
     });
   };
 
-  const toggleAmbientAudio = () => {
-    if (ambientAudio.paused) {
+  const startAmbientAir = () => {
+    if (!audioCtx || !masterGain) return;
+    const sampleRate = audioCtx.sampleRate;
+    const length = sampleRate * 4;
+    const buffer = audioCtx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      // Soft pink/brown noise curve for natural warm air
+      last = (last + 0.02 * white) / 1.02;
+      data[i] = last * 1.9;
+    }
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+
+    const airFilter = audioCtx.createBiquadFilter();
+    airFilter.type = "bandpass";
+    airFilter.frequency.setValueAtTime(420, audioCtx.currentTime);
+    airFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+
+    const airGain = audioCtx.createGain();
+    airGain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+
+    noise.connect(airFilter);
+    airFilter.connect(airGain);
+    airGain.connect(masterGain);
+    noise.start();
+  };
+
+  const ensureAudioEngine = () => {
+    const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextCtor) return false;
+    if (!audioCtx) {
+      audioCtx = new AudioContextCtor();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+      startAmbientAir();
+    }
+    return true;
+  };
+
+  const startAmbient = async () => {
+    if (!ensureAudioEngine()) return;
+    try {
+      await audioCtx.resume();
+      if (audioCtx.state !== "running") {
+        throw new Error("Autoplay suspended");
+      }
+      isPlaying = true;
+      isMuted = false;
       soundToggle.classList.remove("sound-toggle--blocked");
-      ambientAudio.muted = false;
-      tryPlayAmbientAudio();
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setTargetAtTime(TARGET_LEVEL, audioCtx.currentTime, 1.2);
+      if (!padTimer) {
+        schedulePadChord();
+        padTimer = window.setInterval(schedulePadChord, 8600);
+      }
+      updateSoundToggle();
+    } catch {
+      isPlaying = false;
+      soundToggle.classList.add("sound-toggle--blocked");
+      updateSoundToggle();
+    }
+  };
+
+  const toggleAmbientAudio = () => {
+    if (!isPlaying || audioCtx?.state !== "running") {
+      startAmbient();
       return;
     }
-    ambientAudio.muted = !ambientAudio.muted;
-    if (ambientAudio.muted) {
-      window.cancelAnimationFrame(fadeFrame);
-      fadeFrame = undefined;
-    } else {
-      fadeMusicIn();
-    }
+
+    isMuted = !isMuted;
+    const target = isMuted ? 0.0001 : TARGET_LEVEL;
+    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, isMuted ? 0.25 : 0.85);
     updateSoundToggle();
   };
 
@@ -328,19 +395,14 @@ if (soundToggle && ambientAudio) {
   soundToggle.addEventListener("click", toggleAmbientAudio);
   creativeEntryFrame?.addEventListener("load", postAudioState);
 
-  ambientAudio.addEventListener("play", updateSoundToggle);
-  ambientAudio.addEventListener("pause", updateSoundToggle);
-  ambientAudio.addEventListener("ended", updateSoundToggle);
-  ambientAudio.addEventListener("volumechange", updateSoundToggle);
-  ambientAudio.addEventListener("error", () => {
-    soundToggle.classList.remove("sound-toggle--blocked");
-    soundToggle.disabled = true;
-    soundToggle.setAttribute("aria-label", "Background music unavailable");
-    soundToggle.setAttribute("title", "Background music unavailable");
-    soundToggle.setAttribute("aria-pressed", "false");
-  });
-
-  tryPlayAmbientAudio();
+  // Attempt gentle autoplay; if browser blocks, start smoothly on first interaction
+  startAmbient();
+  const unlockOnce = () => {
+    if (!isPlaying) {
+      startAmbient();
+    }
+  };
+  document.addEventListener("pointerdown", unlockOnce, { once: true });
 }
 
 menuToggle?.addEventListener("click", () => {
