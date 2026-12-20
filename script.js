@@ -199,11 +199,7 @@ window.addEventListener("message", (event) => {
 });
 
 if (window.location.hash) {
-  const initialSection = window.location.hash.slice(1);
-  dismissCreativeEntry();
-  if (initialSection && initialSection !== "portfolio" && initialSection !== "top") {
-    window.setTimeout(() => scrollToSection(initialSection, false), 80);
-  }
+  history.replaceState(null, "", window.location.pathname + window.location.search);
 }
 
 window.addEventListener("hashchange", () => {
