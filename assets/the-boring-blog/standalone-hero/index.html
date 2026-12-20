@@ -542,12 +542,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2.2rem 1.25rem max(1.05rem, env(safe-area-inset-bottom));
+      padding: 0.85rem 1.25rem max(0.8rem, env(safe-area-inset-bottom));
       background: linear-gradient(
         to top,
         var(--paper) 0%,
-        rgba(var(--paper-rgb), 0.94) 48%,
-        rgba(var(--paper-rgb), 0.58) 78%,
+        rgba(var(--paper-rgb), 0.78) 46%,
+        rgba(var(--paper-rgb), 0.18) 82%,
         transparent 100%
       );
       pointer-events: none;
@@ -773,7 +773,7 @@
       }
 
       .track {
-        bottom: 0.55rem;
+        padding-bottom: 0.5rem;
       }
     }
 
@@ -1120,8 +1120,8 @@
       ctx.translate(128, 64);
       ctx.scale(118, 42);
       const grad = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1);
-      grad.addColorStop(0, 'rgba(34, 46, 26, 0.44)');
-      grad.addColorStop(0.55, 'rgba(46, 58, 34, 0.2)');
+      grad.addColorStop(0, 'rgba(26, 38, 19, 0.58)');
+      grad.addColorStop(0.5, 'rgba(38, 52, 26, 0.30)');
       grad.addColorStop(1, 'rgba(46, 58, 34, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -1369,7 +1369,29 @@
         { root: '#76915a', tip: '#bdd09c' }
       ]
     });
-    const tuftMicro = buildShortGrassTuft(303, { count: 28, heightScale: 0.52, widthScale: 0.82 });
+    const tuftMicro = buildShortGrassTuft(303, { count: 32, heightScale: 0.56, widthScale: 0.88 });
+    const tuftSeamA = buildShortGrassTuft(314, {
+      count: 42,
+      heightScale: 0.64,
+      widthScale: 0.92,
+      palette: [
+        { root: '#445b30', tip: '#7a9858' },
+        { root: '#516b3a', tip: '#8ba866' },
+        { root: '#5b7642', tip: '#9cb676' },
+        { root: '#486034', tip: '#708d4f' }
+      ]
+    });
+    const tuftSeamB = buildShortGrassTuft(329, {
+      count: 38,
+      heightScale: 0.58,
+      widthScale: 0.88,
+      palette: [
+        { root: '#4a6335', tip: '#829f5e' },
+        { root: '#56703f', tip: '#93af6e' },
+        { root: '#3f562d', tip: '#6f8c4e' },
+        { root: '#607a47', tip: '#a2bc7c' }
+      ]
+    });
     const russetLowA = buildTerracottaAccentTuft(404);
     const russetLowB = buildTerracottaAccentTuft(505);
     const flowerClusterA = buildFlowerClusterTexture(606, 'mixed');
@@ -1467,14 +1489,14 @@
       depthWrite: false
     });
     const groundMesh = new THREE.Mesh(groundGeo, groundMat);
-    groundMesh.rotation.x = -Math.PI / 2 + 0.11;
-    groundMesh.position.set(0, -0.02, 0.16);
+    groundMesh.rotation.x = -Math.PI / 2 + 0.14;
+    groundMesh.position.set(0, -0.01, 0.16);
     groundMesh.renderOrder = 1;
     meadow.add(groundMesh);
 
     // Subtle soft vertical mossy front rim so the green mound feels grounded from eye level
     const skirtMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(14.8, 0.72),
+      new THREE.PlaneGeometry(14.8, 0.82),
       new THREE.ShaderMaterial({
         uniforms: {
           uMap: { value: groundWashTex },
@@ -1493,10 +1515,10 @@
           varying vec2 vUv;
           void main() {
             float horiz = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x);
-            float vert = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.65, vUv.y);
-            vec3 dayCol = mix(vec3(0.35, 0.46, 0.26), vec3(0.47, 0.59, 0.34), vUv.y);
+            float vert = smoothstep(0.0, 0.32, vUv.y) * smoothstep(1.0, 0.62, vUv.y);
+            vec3 dayCol = mix(vec3(0.32, 0.43, 0.23), vec3(0.45, 0.58, 0.32), vUv.y);
             vec3 nightCol = dayCol * vec3(0.34, 0.44, 0.46);
-            float a = horiz * vert * 0.78;
+            float a = horiz * vert * 0.88;
             if (a < 0.01) discard;
             gl_FragColor = vec4(mix(dayCol, nightCol, uNight), a);
           }
@@ -1505,21 +1527,21 @@
         depthWrite: false
       })
     );
-    skirtMesh.position.set(0, -0.08, 0.42);
+    skirtMesh.position.set(0, -0.10, 0.42);
     skirtMesh.renderOrder = 2;
     meadow.add(skirtMesh);
 
-    // Soft ambient contact shadow right underneath the character & cat
-    const shadowGeo = new THREE.PlaneGeometry(5.6, 2.0);
+    // Grounded contact shadow right underneath the character & cat's resting weight
+    const shadowGeo = new THREE.PlaneGeometry(6.8, 2.35);
     const shadowMat = new THREE.MeshBasicMaterial({
       map: shadowTex,
       transparent: true,
       depthWrite: false,
-      opacity: 0.72
+      opacity: 0.9
     });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.position.set(0.05, 0.02, 0.08);
+    shadowMesh.rotation.x = -Math.PI / 2 + 0.08;
+    shadowMesh.position.set(0.02, 0.015, 0.14);
     shadowMesh.renderOrder = 2;
     meadow.add(shadowMesh);
 
@@ -1537,17 +1559,18 @@
       return mesh;
     }
 
-    // Back rim: kept LOW behind the character's waist/shoulders so silhouette POPS!
+    // Back rim: cradles character's back/shoulders smoothly while keeping silhouette crisp
     const backGrass = [
-      { tex: tuftMicro, x: -5.4, w: 2.3, h: 0.65, z: -0.45 },
-      { tex: tuftShortB, x: -3.7, w: 2.8, h: 0.98, z: -0.62 },
-      { tex: tuftShortA, x: -2.0, w: 2.7, h: 0.88, z: -0.66 },
-      { tex: tuftMicro, x: -0.2, w: 2.6, h: 0.62, z: -0.62 }, // Clear low saucer right behind hero!
-      { tex: tuftShortB, x: 1.85, w: 2.8, h: 0.84, z: -0.64 },
-      { tex: tuftShortA, x: 3.65, w: 2.8, h: 0.96, z: -0.6 },
-      { tex: tuftMicro, x: 5.35, w: 2.3, h: 0.62, z: -0.45 }
+      { tex: tuftMicro, x: -5.4, w: 2.3, h: 0.68, z: -0.45 },
+      { tex: tuftShortB, x: -3.7, w: 2.9, h: 1.04, z: -0.58 },
+      { tex: tuftShortA, x: -2.0, w: 2.8, h: 0.96, z: -0.56 },
+      { tex: tuftSeamA, x: -0.95, w: 2.5, h: 0.80, z: -0.34 },
+      { tex: tuftSeamB, x: 0.85, w: 2.6, h: 0.78, z: -0.36 },
+      { tex: tuftShortB, x: 1.85, w: 2.8, h: 0.92, z: -0.56 },
+      { tex: tuftShortA, x: 3.65, w: 2.8, h: 1.02, z: -0.56 },
+      { tex: tuftMicro, x: 5.35, w: 2.3, h: 0.66, z: -0.45 }
     ];
-    backGrass.forEach((g, i) => addCard(g.tex, g.x, -0.05, g.z, g.w, g.h, (i % 2 ? -0.06 : 0.06), 0.12, 0xf8faf2, 3, 0.95));
+    backGrass.forEach((g, i) => addCard(g.tex, g.x, -0.05, g.z, g.w, g.h, (i % 2 ? -0.06 : 0.06), 0.12, 0xf6f9ee, 3, 0.98));
 
     // Blooming wildflowers framing the left & right flanks (cream daisies, lavender, sky blue, blush)
     const backFlowers = [
@@ -1586,7 +1609,7 @@
       for (let i = 0; i <= segs; i++) {
         const t = i / segs;
         const y = t;
-        const halfW = 0.030 * (1 - t * t * 0.92);
+        const halfW = 0.037 * (1 - t * t * 0.92);
         const curveZ = t * t * 0.13;
         positions.push(-halfW, y, curveZ, halfW, y, curveZ);
         uvs.push(0, t, 1, t);
@@ -1604,7 +1627,7 @@
     }
 
     const bladeGeo = createCurvedBladeGeo();
-    const bladeCount = 1950;
+    const bladeCount = 2650;
     const bladeMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: foliageUniforms.uTime,
@@ -1659,11 +1682,11 @@
       const x = Math.cos(angle) * r * 6.9 * jitter;
       const z = Math.sin(angle) * r * 1.85 * jitter;
 
-      // Keep the center zone short & tidy so the character & cat pop cleanly!
-      const centerClear = Math.min(1, Math.hypot(x / 2.25, (z - 0.15) / 1.05));
+      // Keep the center lush enough to cradle the resting body while leaving face & cat clear
+      const centerClear = Math.min(1, Math.hypot(x / 2.0, (z - 0.15) / 1.0));
       const edgeTaper = 1 - Math.min(1, Math.hypot(x / 7.2, z / 2.0)) * 0.55;
-      const hgt = (0.20 + centerClear * 0.24 + rngBlade() * 0.34) * edgeTaper;
-      const wScale = 0.65 + rngBlade() * 0.72;
+      const hgt = (0.28 + centerClear * 0.18 + rngBlade() * 0.34) * edgeTaper;
+      const wScale = 0.72 + rngBlade() * 0.76;
 
       dummy.position.set(x, -0.04, z);
       dummy.rotation.set(
@@ -1712,7 +1735,11 @@
         probeCtx.drawImage(img, 0, 0, pw, ph);
         const data = probeCtx.getImageData(0, 0, pw, ph).data;
 
-        // Scan from bottom up skipping transparent & chroma-keyed magenta background
+        // Scan from bottom up skipping transparent & chroma-keyed magenta background.
+        // Blend first toe/sole touch with solid body-width contact row so lying poses
+        // (backpack, back, pants, shoes) nestle into the turf instead of hovering on one heel.
+        let firstTouchY = -1;
+        let solidBaseY = -1;
         for (let y = ph - 1; y >= Math.floor(ph * 0.25); y--) {
           let opaqueCount = 0;
           for (let x = 0; x < pw; x++) {
@@ -1724,14 +1751,21 @@
             const key = Math.min(r, b) - g;
             if (a > 40 && key < 36) {
               opaqueCount++;
-              if (opaqueCount >= 4) {
-                // Convert image row (0=top) to WebGL UV bottom (0=bottom, 1=top)
-                const bottomUvY = 1 - (y + 1) / ph;
-                // Slightly tuck into the grass blades (~2% below plane y=0) so they sit naturally in turf
-                return Math.max(0.08, Math.min(0.56, 0.5 - bottomUvY - 0.015));
-              }
             }
           }
+          if (firstTouchY === -1 && opaqueCount >= 4) {
+            firstTouchY = y;
+          }
+          if (firstTouchY !== -1 && (opaqueCount >= 18 || firstTouchY - y >= Math.floor(ph * 0.11))) {
+            solidBaseY = y;
+            break;
+          }
+        }
+        if (firstTouchY !== -1) {
+          const anchorY = solidBaseY !== -1 ? (firstTouchY * 0.28 + solidBaseY * 0.72) : firstTouchY;
+          const bottomUvY = 1 - (anchorY + 1) / ph;
+          // Tuck cleanly inside the lush grass bed (~3.4% below y=0) so every pose rests IN the grass
+          return Math.max(0.06, Math.min(0.56, 0.5 - bottomUvY - 0.034));
         }
       } catch {
         // Fallback silently if canvas readback isn't allowed
@@ -1813,6 +1847,7 @@
         varying vec2 uvA;
         varying vec2 uvB;
         varying float blendAt;
+        varying float vGroundY;
 
         void main() {
           uvA = uv;
@@ -1823,6 +1858,7 @@
           vec2 movingUV = mix(uv, targetUV, t);
           vec3 p = vec3((movingUV - 0.5) * vec2(12.0, 8.0), 0.0);
           p.y += mix(grounds.x, grounds.y, t) * 8.0;
+          vGroundY = p.y;
           float arc = sin(t * 3.14159265);
           p.x += direction * arc * 0.24 * sin(uv.y * 3.14159265);
           p.y += arc * 0.06;
@@ -1838,6 +1874,7 @@
         varying vec2 uvA;
         varying vec2 uvB;
         varying float blendAt;
+        varying float vGroundY;
 
         vec4 cutout(sampler2D source, vec2 uv) {
           vec4 pixel = texture2D(source, uv);
@@ -1859,9 +1896,11 @@
           float alpha = mix(ink.a, max(a.a, b.a), body * body * 0.88);
           alpha *= opacity;
           if (alpha < 0.04) discard;
-          // Crisp warm sunlit lift in day mode, harmonious moonlit balance in night mode
-          vec3 dayPop = clamp(color * 1.03, 0.0, 1.0);
-          vec3 nightTint = color * vec3(0.68, 0.72, 0.80);
+          // Subtle mossy contact bounce/AO where the character's bottom settles into grass
+          float grassNest = smoothstep(0.42, -0.22, vGroundY);
+          vec3 nestedDay = mix(color * 1.02, color * vec3(0.76, 0.85, 0.67), grassNest * 0.34);
+          vec3 dayPop = clamp(nestedDay, 0.0, 1.0);
+          vec3 nightTint = mix(color, color * vec3(0.66, 0.78, 0.68), grassNest * 0.25) * vec3(0.68, 0.72, 0.80);
           gl_FragColor = vec4(mix(dayPop, nightTint, uNight), alpha);
         }
       `,
@@ -1875,17 +1914,26 @@
     meadow.add(morphMesh);
 
     // --------------------------------------------------------------------------
-    // 7. Delicate Low Foreground Flower Sprigs (Edges Only — Never Blocking Hero!)
+    // 7. Foreground Grass Seam & Low Flower Sprigs (Wrapping Character Lower Edge)
     // --------------------------------------------------------------------------
+    const fgSeam = [
+      { tex: tuftSeamA, x: -2.25, z: 0.34, w: 1.75, h: 0.56, r: 0.04, o: 0.94 },
+      { tex: tuftSeamB, x: -1.18, z: 0.36, w: 1.72, h: 0.52, r: -0.02, o: 0.92 },
+      { tex: tuftMicro, x: -0.18, z: 0.38, w: 1.65, h: 0.44, r: 0.02, o: 0.88 },
+      { tex: tuftSeamB, x: 0.82, z: 0.36, w: 1.72, h: 0.48, r: -0.03, o: 0.92 },
+      { tex: tuftSeamA, x: 1.92, z: 0.34, w: 1.78, h: 0.56, r: 0.03, o: 0.94 }
+    ];
+    fgSeam.forEach((f) => addCard(f.tex, f.x, -0.08, f.z, f.w, f.h, f.r, 0.09, 0xf2f7e8, 12, f.o));
+
     const fgFlowers = [
       { tex: flowerClusterC, x: -3.15, z: 0.72, w: 1.5, h: 0.66, r: 0.04 },
-      { tex: tuftMicro, x: -1.9, z: 0.82, w: 1.45, h: 0.36, r: 0.02 },
-      { tex: tuftMicro, x: 2.0, z: 0.82, w: 1.45, h: 0.36, r: -0.02 },
+      { tex: tuftMicro, x: -1.9, z: 0.82, w: 1.45, h: 0.42, r: 0.02 },
+      { tex: tuftMicro, x: 2.0, z: 0.82, w: 1.45, h: 0.42, r: -0.02 },
       { tex: flowerClusterA, x: 3.15, z: 0.70, w: 1.55, h: 0.68, r: -0.04 },
-      { tex: russetLowB, x: 1.85, z: 0.94, w: 0.88, h: 0.34, r: 0.06 },
-      { tex: russetLowA, x: -2.45, z: 0.94, w: 0.92, h: 0.36, r: -0.06 }
+      { tex: russetLowB, x: 1.85, z: 0.94, w: 0.88, h: 0.36, r: 0.06 },
+      { tex: russetLowA, x: -2.45, z: 0.94, w: 0.92, h: 0.38, r: -0.06 }
     ];
-    fgFlowers.forEach((f) => addCard(f.tex, f.x, -0.07, f.z, f.w, f.h, f.r, 0.09, 0xffffff, 12, 0.96));
+    fgFlowers.forEach((f) => addCard(f.tex, f.x, -0.08, f.z, f.w, f.h, f.r, 0.09, 0xffffff, 13, 0.96));
 
     // Gentle sunlit floating pollen motes
     const moteCount = 22;
@@ -1943,7 +1991,7 @@
     // 8. Responsive Centered Framing (Character Prominent & Unobstructed)
     // --------------------------------------------------------------------------
     const CHAR_SCALE = 0.57;
-    const CHAR_BASE_Y = 0.02;
+    const CHAR_BASE_Y = -0.025;
 
     function frameScene() {
       const vw = window.innerWidth;
@@ -1958,7 +2006,7 @@
       camera.position.set(0, compact ? 2.15 : 2.25, camZ);
       camera.lookAt(0, compact ? 1.6 : 1.72, 0);
 
-      meadow.position.y = shortScreen ? -0.82 : (compact ? -0.58 : -0.84);
+      meadow.position.y = shortScreen ? -0.66 : (compact ? -0.48 : -0.68);
       const meadowScale = compact ? 0.78 : Math.min(1.08, Math.max(0.86, aspect * 0.62));
       meadow.scale.set(meadowScale, meadowScale, meadowScale);
 
