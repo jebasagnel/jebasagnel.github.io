@@ -634,42 +634,172 @@ document.querySelector("#drawer-next")?.addEventListener("click", () => renderCa
 let pdfjsLibPromise = null;
 let loadedPdfDoc = null;
 let loadedPdfUrl = "";
+let lastResolvedResume = null;
 let resumeZoom = 1;
 let renderGeneration = 0;
 
+const RESUME_FOLDERS = ["New Resume Box", "resume"];
+
 const getPdfJs = async () => {
   if (!pdfjsLibPromise) {
-    pdfjsLibPromise = import("/vendor/pdfjs/pdf.min.mjs").then((lib) => {
-      lib.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
-      return lib;
-    });
+    pdfjsLibPromise = (async () => {
+      try {
+        const lib = await import("./assets/vendor/pdfjs/pdf.min.mjs");
+        lib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.mjs";
+        return lib;
+      } catch {
+        const lib = await import("/vendor/pdfjs/pdf.min.mjs");
+        lib.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
+        return lib;
+      }
+    })();
   }
   return pdfjsLibPromise;
 };
 
 const syncResumeDownloadLinks = (info) => {
+  if (!info?.url && !info?.downloadUrl) return;
   resumeDownloadLinks.forEach((link) => {
     link.href = info.downloadUrl || info.url;
     link.setAttribute("download", info.filename || "Jebas-Agnel-Resume.pdf");
   });
 };
 
+const getGitHubRepoTarget = () => {
+  const host = window.location.hostname || "";
+  if (/\.github\.io$/i.test(host)) {
+    const owner = host.replace(/\.github\.io$/i, "");
+    const parts = window.location.pathname.split("/").filter(Boolean);
+    const repo = parts.length && !parts[0].includes(".") ? parts[0] : `${owner}.github.io`;
+    return { owner, repo };
+  }
+  return { owner: "jebasagnel", repo: "jebasagnel.github.io" };
+};
+
+const probeStaticResume = async () => {
+  const candidates = [
+    { folder: "New Resume Box", filename: "Jebas-Agnel-Resume.pdf" },
+    { folder: "resume", filename: "Jebas-Agnel-Resume.pdf" },
+  ];
+  for (const item of candidates) {
+    const url = `./${encodeURIComponent(item.folder)}/${encodeURIComponent(item.filename)}`;
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+      if (res.ok) {
+        return {
+          found: true,
+          filename: item.filename,
+          folder: item.folder,
+          url,
+          downloadUrl: url,
+          updatedAt: res.headers.get("last-modified") || "",
+        };
+      }
+    } catch {
+      // Try next static candidate
+    }
+  }
+  return null;
+};
+
+const fetchResumeFromGitHub = async () => {
+  const { owner, repo } = getGitHubRepoTarget();
+  const isGitHubPages = /\.github\.io$/i.test(window.location.hostname || "");
+  let sawValidFolderResponse = false;
+
+  for (const folder of RESUME_FOLDERS) {
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(folder)}?t=${Date.now()}`;
+    const res = await fetch(apiUrl, {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" },
+    });
+
+    if (res.status === 404) {
+      sawValidFolderResponse = true;
+      continue;
+    }
+    if (!res.ok) {
+      throw new Error(`GitHub API HTTP ${res.status}`);
+    }
+
+    sawValidFolderResponse = true;
+    const entries = await res.json();
+    if (!Array.isArray(entries)) continue;
+
+    const pdfs = entries
+      .filter((entry) => entry && entry.type === "file" && /\.pdf$/i.test(entry.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+
+    if (pdfs.length) {
+      const file = pdfs[pdfs.length - 1];
+      const version = file.sha ? file.sha.slice(0, 8) : String(Date.now());
+      const relativeUrl = `./${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}?v=${encodeURIComponent(version)}`;
+      const rawUrl = file.download_url || relativeUrl;
+      return {
+        found: true,
+        filename: file.name,
+        folder,
+        url: isGitHubPages ? relativeUrl : rawUrl,
+        fallbackUrl: rawUrl,
+        downloadUrl: isGitHubPages ? relativeUrl : rawUrl,
+        size: file.size || 0,
+        updatedAt: "",
+      };
+    }
+  }
+
+  if (sawValidFolderResponse) {
+    return { found: false, message: "No PDF file found inside New Resume Box or resume folder." };
+  }
+  return null;
+};
+
 const fetchLatestResumeInfo = async () => {
+  // 1) Node.js / Express backend (AI Studio preview or self-hosted Node server)
   try {
     const response = await fetch(`/api/resume?t=${Date.now()}`, { cache: "no-store" });
-    if (response.ok) {
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
       const data = await response.json();
-      if (data?.found && data.url) {
+      if (response.ok && data?.found && data.url) {
+        lastResolvedResume = data;
         syncResumeDownloadLinks(data);
         return data;
       }
-    }
-    if (response.status === 404) {
-      return { found: false, message: "No PDF file found inside New Resume Box or resume folder." };
+      if (response.status === 404 && data && data.found === false) {
+        lastResolvedResume = null;
+        return { found: false, message: data.message || "No PDF file found inside New Resume Box or resume folder." };
+      }
     }
   } catch {
-    // Static hosting fallback (e.g., GitHub Pages without Node server)
+    // Static hosting without /api/resume (e.g., GitHub Pages)
   }
+
+  // 2) Dynamic auto-discovery on GitHub Pages via GitHub Contents API
+  try {
+    const ghInfo = await fetchResumeFromGitHub();
+    if (ghInfo) {
+      if (ghInfo.found) {
+        lastResolvedResume = ghInfo;
+        syncResumeDownloadLinks(ghInfo);
+      } else {
+        lastResolvedResume = null;
+      }
+      return ghInfo;
+    }
+  } catch {
+    // GitHub API unavailable or rate-limited; fall through to direct static check
+  }
+
+  // 3) Direct static file probe fallback (offline / API rate-limited)
+  const staticHit = await probeStaticResume();
+  if (staticHit) {
+    lastResolvedResume = staticHit;
+    syncResumeDownloadLinks(staticHit);
+    return staticHit;
+  }
+
+  lastResolvedResume = STATIC_RESUME_FALLBACK;
   syncResumeDownloadLinks(STATIC_RESUME_FALLBACK);
   return STATIC_RESUME_FALLBACK;
 };
@@ -725,6 +855,30 @@ const renderPdfPages = async (pdfDoc, info) => {
   }
 };
 
+const fetchPdfBytesWithFallback = async (info) => {
+  const urls = [info.url];
+  if (info.fallbackUrl && info.fallbackUrl !== info.url) {
+    urls.push(info.fallbackUrl);
+  }
+  let lastError = null;
+  for (const targetUrl of urls) {
+    try {
+      const pdfResponse = await fetch(targetUrl, { cache: "no-store" });
+      if (!pdfResponse.ok) {
+        lastError = new Error(`HTTP ${pdfResponse.status}`);
+        continue;
+      }
+      const bytes = await pdfResponse.arrayBuffer();
+      if (bytes.byteLength > 0) {
+        return { bytes, resolvedUrl: targetUrl };
+      }
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error("Unable to fetch PDF file.");
+};
+
 const openResumePreview = async () => {
   if (!resumeModal) return;
   resumeModal.hidden = false;
@@ -746,14 +900,13 @@ const openResumePreview = async () => {
 
   try {
     if (!loadedPdfDoc || loadedPdfUrl !== info.url) {
-      const pdfResponse = await fetch(info.url, { cache: "no-store" });
-      if (!pdfResponse.ok) {
-        throw new Error(`HTTP ${pdfResponse.status}`);
-      }
-      const bytes = await pdfResponse.arrayBuffer();
+      const { bytes, resolvedUrl } = await fetchPdfBytesWithFallback(info);
       const pdfjsLib = await getPdfJs();
       loadedPdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
       loadedPdfUrl = info.url;
+      if (resolvedUrl !== info.url) {
+        syncResumeDownloadLinks({ ...info, url: resolvedUrl, downloadUrl: resolvedUrl });
+      }
     }
 
     await renderPdfPages(loadedPdfDoc, info);
@@ -776,13 +929,16 @@ document.querySelectorAll("[data-open-resume]").forEach((btn) => {
   });
 });
 
+// Warm download links early so clicking Download PDF directly always grabs the latest file
+fetchLatestResumeInfo().catch(() => {});
+
 const applyResumeZoom = async (delta) => {
   const next = Math.max(0.75, Math.min(2, Math.round((resumeZoom + delta) * 100) / 100));
   if (next === resumeZoom || !loadedPdfDoc) return;
   resumeZoom = next;
   if (resumeZoomValEl) resumeZoomValEl.textContent = `${Math.round(resumeZoom * 100)}%`;
-  const info = await fetchLatestResumeInfo();
-  if (info.found && loadedPdfDoc) {
+  const info = lastResolvedResume || STATIC_RESUME_FALLBACK;
+  if (info?.found && loadedPdfDoc) {
     await renderPdfPages(loadedPdfDoc, info);
   }
 };

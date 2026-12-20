@@ -126,6 +126,11 @@ app.get("/api/resume/download", async (_req, res) => {
 
 app.use(express.static(__dirname, {
   extensions: ["html"],
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith(".mjs")) {
+      res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+    }
+  },
 }));
 
 app.get("/", (_req, res) => {
